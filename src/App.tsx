@@ -15,6 +15,7 @@ import {
   BookOpen,
   Trophy,
   Activity,
+  Menu,
 } from 'lucide-react';
 import {
   profileInfo,
@@ -73,6 +74,7 @@ export default function App() {
   const [typedTitle, setTypedTitle] = useState('');
   const [blink, setBlink] = useState(true);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useTextAnimations(true);
 
@@ -173,10 +175,10 @@ export default function App() {
 
       {/* Header / Navbar */}
       <header className="sticky top-0 z-40 w-full border-b border-white/5 bg-[#030303]/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <a href="#hero" className="flex items-center space-x-2 group">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+          <a href="#hero" className="flex items-center space-x-2 group" onClick={() => setMobileMenuOpen(false)}>
             <span className="font-mono text-accent font-bold text-xl tracking-wider">&lt;</span>
-            <span className="font-bold text-white text-lg tracking-wide group-hover:text-accent transition-colors">SUJEET KANSAL</span>
+            <span className="font-bold text-white text-base sm:text-lg tracking-wide group-hover:text-accent transition-colors">SUJEET KANSAL</span>
             <span className="font-mono text-accent font-bold text-xl tracking-wider">/&gt;</span>
           </a>
 
@@ -188,14 +190,36 @@ export default function App() {
             <a href={profileInfo.mainSite} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-accent transition-colors">BizFlows Studio</a>
           </nav>
 
-          <a
-            href={profileInfo.resumeUrl}
-            download
-            className="flex items-center space-x-2 bg-white text-black hover:bg-white/90 font-bold uppercase tracking-wider text-[10px] px-5 py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] btn-wave btn-glow"
-          >
-            <Download size={12} />
-            <span>Resume</span>
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={profileInfo.resumeUrl}
+              download
+              className="flex items-center space-x-2 bg-white text-black hover:bg-white/90 font-bold uppercase tracking-wider text-[10px] px-4 sm:px-5 py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] btn-wave btn-glow"
+            >
+              <Download size={12} />
+              <span>Resume</span>
+            </a>
+
+            <button
+              className="md:hidden p-2.5 rounded-lg border border-white/10 text-gray-300 hover:text-white hover:border-white/20 transition-colors"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile nav dropdown */}
+        <div className={`md:hidden grid transition-[grid-template-rows] duration-300 ease-out ${mobileMenuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+          <nav className="overflow-hidden border-t border-white/5 bg-[#030303]/95 flex flex-col px-4 sm:px-6 text-sm font-semibold uppercase tracking-wider">
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-4 text-gray-300 hover:text-accent border-b border-white/5 transition-colors">About</a>
+            <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="py-4 text-gray-300 hover:text-accent border-b border-white/5 transition-colors">Experience</a>
+            <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="py-4 text-gray-300 hover:text-accent border-b border-white/5 transition-colors">Projects</a>
+            <a href="#audit" onClick={() => setMobileMenuOpen(false)} className="py-4 text-gray-300 hover:text-accent border-b border-white/5 transition-colors">Credentials</a>
+            <a href={profileInfo.mainSite} target="_blank" rel="noopener noreferrer" className="py-4 text-gray-300 hover:text-accent transition-colors">BizFlows Studio</a>
+          </nav>
         </div>
       </header>
 
@@ -211,14 +235,14 @@ export default function App() {
               <span>EC-Council CEH Certified Ethical Hacker</span>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-none uppercase">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-none uppercase">
               HI, I'M <br />
-              <span className="text-stroke block text-6xl md:text-8xl font-black mt-3">
+              <span className="text-stroke block text-5xl sm:text-6xl md:text-8xl font-black mt-3">
                 SUJEET KANSAL
               </span>
             </h1>
 
-            <div className="h-10 font-mono text-lg md:text-xl text-accent flex items-center bg-white/5 border border-white/10 px-4 rounded-lg w-fit">
+            <div className="min-h-10 font-mono text-sm sm:text-lg md:text-xl text-accent flex items-center bg-white/5 border border-white/10 px-4 py-2 rounded-lg w-fit max-w-full">
               <span>&gt; {typedTitle}</span>
               <span className={`${blink ? 'opacity-100' : 'opacity-0'} ml-1 font-bold text-white`}>|</span>
             </div>
@@ -296,7 +320,7 @@ export default function App() {
       {/* ============================================================ */}
       {/* CHAPTER 02 — ARCHITECT (About + Education)                    */}
       {/* ============================================================ */}
-      <section id="about" className="py-24 border-t border-white/5 relative bg-black/20">
+      <section id="about" className="py-16 md:py-24 border-t border-white/5 relative bg-black/20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-16" data-reveal>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">About Me & Education</h2>
@@ -368,7 +392,7 @@ export default function App() {
       {/* ============================================================ */}
       {/* CHAPTER 03 — SHIP (Experience)                                */}
       {/* ============================================================ */}
-      <section id="experience" className="py-24 border-t border-white/5 relative">
+      <section id="experience" className="py-16 md:py-24 border-t border-white/5 relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-16" data-reveal>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">Professional Experience</h2>
@@ -434,7 +458,7 @@ export default function App() {
       {/* ============================================================ */}
       {/* CHAPTER 04 — PROOF (Projects, in three thematic clusters)     */}
       {/* ============================================================ */}
-      <section id="projects" className="py-24 border-t border-white/5 bg-black/10 relative">
+      <section id="projects" className="py-16 md:py-24 border-t border-white/5 bg-black/10 relative">
         <div className="max-w-7xl mx-auto px-6">
 
           <div className="mb-16" data-reveal>
@@ -509,7 +533,7 @@ export default function App() {
       {/* ============================================================ */}
       {/* CHAPTER 05 — AUDIT (Certifications + Capability Scan)         */}
       {/* ============================================================ */}
-      <section id="audit" className="py-24 border-t border-white/5 relative">
+      <section id="audit" className="py-16 md:py-24 border-t border-white/5 relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
@@ -662,7 +686,7 @@ export default function App() {
             <span className="text-sm text-gray-500 mt-1 font-mono">Full-Stack Architect & Certified Ethical Hacker</span>
           </div>
 
-          <div className="flex space-x-6 text-sm text-gray-500">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-500">
             <a href="#about" className="hover:text-white transition-colors">About</a>
             <a href="#experience" className="hover:text-white transition-colors">Experience</a>
             <a href="#projects" className="hover:text-white transition-colors">Projects</a>
