@@ -1,0 +1,519 @@
+export interface Review {
+  clientName: string;
+  clientRole: string;
+  comment: string;
+  rating: number;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  details: string[];
+  techStack: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  category: 'client' | 'personal' | 'ai-ml' | 'hackathon' | 'security-iot';
+  reviews?: Review[];
+}
+
+export interface Experience {
+  role: string;
+  company: string;
+  companyUrl?: string;
+  location: string;
+  period: string;
+  highlights: string[];
+  certificateUrl?: string;
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  score?: string;
+  period: string;
+  credentialId?: string;
+  badgeUrl?: string;
+  certificateUrl?: string;
+}
+
+export interface School {
+  name: string;
+  location?: string;
+  details?: string;
+}
+
+export interface SkillCategory {
+  title: string;
+  skills: string[];
+  accentColor: string;
+}
+
+export const profileInfo = {
+  name: "Sujeet Kansal",
+  title: "Software Engineer & Cybersecurity Professional | Founder, BizFlows",
+  shortIntro: "B.Tech Computer Science student specializing in Cybersecurity & AI, building production-grade SaaS systems, secure firewall solutions, and web architectures.",
+  email: "kansalsujeetdps@gmail.com",
+  phone: "+91 9917128864",
+  github: "https://github.com/white-venom",
+  linkedin: "https://linkedin.com/in/kansalsujeet5310",
+  mainSite: "https://bizflows.in",
+  resumeUrl: "/Sujeet_Kansal_Resume.pdf",
+  cehBadgeUrl: "/ceh_badge.png",
+  hobbies: [
+    "Exploring ethical hacking & web security testing",
+    "Reviewing and experimenting with tech gadgets",
+    "Creative content creation and video editing",
+    "Working on IoT projects and hardware integration",
+    "Engaging in coding challenges and problem-solving",
+    "Video games (strategy & simulation)"
+  ]
+};
+
+export const education = {
+  college: {
+    degree: "B.Tech in Computer Science and Engineering",
+    specialization: "Cybersecurity",
+    institution: "Bennett University (The Times Group)",
+    location: "Greater Noida, India",
+    period: "2023 – 2027",
+    cgpa: "7.54",
+    status: "Current Year - 3rd Year (2025-2026)"
+  },
+  schools: [
+    { name: "Lal Bahadur Shastri Senior Secondary School", location: "Kota" },
+    { name: "Gurukul The School", location: "Ghaziabad", details: "High School Diploma" },
+    { name: "Delhi Public School", location: "Hapur" }
+  ]
+};
+
+export const achievements = [
+  {
+    title: "Smart India Hackathon (SIH) 2024",
+    detail: "Secured 201st Rank among more than 800 teams nationwide in All India SIH 2024."
+  }
+];
+
+export const experiences: Experience[] = [
+  {
+    role: "Software Developer Intern",
+    company: "AFI Digital Services LLP",
+    location: "Noida, India",
+    period: "Feb 2026 – Present",
+    highlights: [
+      "Contributing to frontend and backend components of client-facing corporate web applications.",
+      "Conducting vulnerability assessments aligned with OWASP Top 10 to identify and remediate security loopholes.",
+      "Developing Python automation scripts for internal API workflows and data processing tasks."
+    ]
+  },
+  {
+    role: "Full Stack Development Intern",
+    company: "Cognifyz IT Solutions",
+    companyUrl: "https://www.cognifyz.com",
+    location: "Remote",
+    period: "May 2026 – Jun 2026",
+    highlights: [
+      "Successfully developed and optimized full-stack web applications using React and Node.js.",
+      "Maintained clean coding standards, state management flows, and mobile-first responsive layouts.",
+      "Earned internship completion certification (ID: CTI/A1/C358299) with recognition for dedication and attention to detail."
+    ],
+    certificateUrl: "/Cognifyz_Internship_Certificate.pdf"
+  },
+  {
+    role: "Remote Technology Consultant",
+    company: "CA Akanksha Shashank & Associates",
+    companyUrl: "https://caakanksha.com",
+    location: "Remote",
+    period: "Jan 2026 – Present",
+    highlights: [
+      "Retained post-delivery for ongoing consulting, scaling server infrastructure and introducing secure role-based access.",
+      "Optimized load times by 40% and improved Google Lighthouse SEO scores to 95+.",
+      "Conducted security reviews and implemented robust API authorization policies."
+    ]
+  },
+  {
+    role: "Founder & Full-Stack Developer",
+    company: "BizFlows Studio",
+    companyUrl: "https://bizflows.in",
+    location: "Remote",
+    period: "Dec 2025 – Present",
+    highlights: [
+      "Founded a freelance web development venture; acquired and delivered 2 paid client projects using AI-assisted workflows.",
+      "Engineered bespoke solutions for clients using modern tech stacks (React, Vite, Node, Tailwind).",
+      "Accelerated development workflows to deliver complex features ahead of schedule."
+    ]
+  }
+];
+
+export const certifications: Certification[] = [
+  {
+    title: "Certified Ethical Hacker (CEH)",
+    issuer: "EC-Council",
+    period: "Feb 2026",
+    credentialId: "ECC1463920857",
+    badgeUrl: "/certificates/EC-Council - Certified Ethical Hacker (CEH).jpg",
+    certificateUrl: "/certificates/ECC CEH Certificate.pdf"
+  },
+  {
+    title: "Programming in C++ Hands-on Introduction (Specialization)",
+    issuer: "Codio / Coursera",
+    period: "Nov 2024",
+    certificateUrl: "/certificates/Codio - Programming in C++ Hands-on Introduction (Specialization).jpeg"
+  },
+  {
+    title: "Object-Oriented C++: Inheritance and Encapsulation",
+    issuer: "Codio",
+    period: "Nov 2024",
+    credentialId: "9MHA4LDPEOKW",
+    certificateUrl: "/certificates/Codio - OOP C++ Inheritance and Encapsulation.jpeg"
+  },
+  {
+    title: "C++ Object Basics: Functions, Recursion, and Objects",
+    issuer: "Codio",
+    period: "Nov 2024",
+    certificateUrl: "/certificates/Codio - C++ Object Basics Functions Recursion and Objects.jpeg"
+  },
+  {
+    title: "C++ Basic Structures: Vectors, Pointers, Strings, Files",
+    issuer: "Codio",
+    period: "Nov 2024",
+    certificateUrl: "/certificates/Codio - C++ Basic Structures Vectors Pointers Strings Files.jpeg"
+  },
+  {
+    title: "C++ Basics: Selection and Iteration",
+    issuer: "Codio",
+    period: "Nov 2024",
+    certificateUrl: "/certificates/Codio - C++ Basics Selection and Iteration.jpeg"
+  },
+  {
+    title: "Object-Oriented Data Structures in C++",
+    issuer: "University of Illinois Urbana-Champaign",
+    period: "Dec 2024",
+    certificateUrl: "/certificates/Illinois - Object-Oriented Data Structures in C++.jpeg"
+  },
+  {
+    title: "Impactful Communication",
+    issuer: "Infosys Springboard",
+    period: "Oct 2025",
+    certificateUrl: "/certificates/Impactful Communication.pdf"
+  },
+  {
+    title: "Public Speaking",
+    issuer: "Infosys Springboard",
+    period: "Oct 2025",
+    certificateUrl: "/certificates/Public Speaking.pdf"
+  },
+  {
+    title: "Business Intelligence & Analytics (Elite)",
+    issuer: "NPTEL / IIT Madras",
+    score: "78%",
+    period: "Jan – Apr 2026",
+    credentialId: "NPTEL26CS64S262602698",
+    certificateUrl: "/certificates/BIA Certificate.pdf"
+  },
+  {
+    title: "Introduction to Information Retrieval (Elite)",
+    issuer: "NPTEL / IISER Kolkata & IIT Madras",
+    score: "68%",
+    period: "Jan – Apr 2026",
+    credentialId: "NPTEL26CS13S962600487",
+    certificateUrl: "/certificates/IIR Certificate.pdf"
+  },
+  {
+    title: "Blockchain and its Applications (Elite)",
+    issuer: "NPTEL / IIT Kharagpur",
+    score: "62%",
+    period: "Jan – Apr 2026",
+    credentialId: "NPTEL26CS34S762600371",
+    certificateUrl: "/certificates/Blockchain Certificate.pdf"
+  },
+  {
+    title: "Network Defense (Verified Badge)",
+    issuer: "Cisco Networking Academy",
+    period: "2025",
+    badgeUrl: "/certificates/Network Defense.png",
+    certificateUrl: "/certificates/Cisco - Network Defense.jpg"
+  },
+  {
+    title: "Introduction to Cybersecurity (Verified Badge)",
+    issuer: "Cisco Networking Academy",
+    period: "2025",
+    badgeUrl: "/certificates/Intro to Cybersecurity.png",
+    certificateUrl: "/certificates/Cisco - Introduction to Cybersecurity.jpg"
+  },
+  {
+    title: "Learn Bug Bounty Hunting & Web Security Testing From Scratch",
+    issuer: "Udemy",
+    period: "2024",
+    certificateUrl: "/certificates/Udemy - Bug Bounty Hunting and Web Security Testing (v2).jpg"
+  },
+  {
+    title: "Learn Ethical Hacking From Scratch",
+    issuer: "Udemy",
+    period: "2024",
+    certificateUrl: "/certificates/Udemy - Learn Ethical Hacking From Scratch 2024 (v2).jpg"
+  },
+  {
+    title: "Artificial Intelligence Fundamentals",
+    issuer: "IBM",
+    period: "2025",
+    certificateUrl: "/certificates/AI Certificate.pdf"
+  },
+  {
+    title: "Databases & SQL for Data Science with Python",
+    issuer: "IBM",
+    period: "2025",
+    certificateUrl: "/certificates/IBM - Databases and SQL for Data Science with Python.jpeg"
+  },
+  {
+    title: "Data Visualization with R",
+    issuer: "IBM",
+    period: "2025",
+    certificateUrl: "/certificates/IBM - Data Visualization with R.jpeg"
+  },
+  {
+    title: "Design Thinking & Innovation (DTI)",
+    issuer: "NPTEL / College",
+    period: "2025",
+    certificateUrl: "/certificates/DTI Certificate.pdf"
+  },
+  {
+    title: "Design and Analysis of Algorithms",
+    issuer: "Bennett University / CSE Audited",
+    period: "2025",
+    certificateUrl: "/certificates/DAA Certificate.pdf"
+  },
+  {
+    title: "Operating Systems Architecture",
+    issuer: "Bennett University / CSE Audited",
+    period: "2025",
+    certificateUrl: "/certificates/OS Certificate.pdf"
+  }
+];
+
+export const projects: Project[] = [
+  {
+    id: "certvault",
+    title: "CertVault",
+    subtitle: "Secure Certificate Repository (Hackaccino Hackathon - Top Team)",
+    description: "A platform built during the Hackaccino Hackathon that allows users to securely upload, verify, and manage digital certificates from platforms like Coursera/Udemy, creating a verified profile link for recruiters.",
+    details: [
+      "Developed secure OTP-based user authentication and verified profile sharing.",
+      "Engineered flexible backend file handling supporting .pdf, .jpg, .png, .pem, and .cert files.",
+      "Achieved a position among the top team finalists, validating usability and concept integrity."
+    ],
+    techStack: ["React.js", "Node.js", "Express", "OTP Auth", "File Upload API", "Tailwind CSS"],
+    githubUrl: "https://github.com/white-venom",
+    category: "hackathon"
+  },
+  {
+    id: "netshield",
+    title: "NetShield Firewall",
+    subtitle: "Python-Based Linux Host Firewall",
+    description: "A lightweight, Python-based host-level Linux firewall tool built to allow easy blocking, unblocking, and filtering of distraction/dangerous domains by managing hosts file configurations and DNS cache flushing.",
+    details: [
+      "Enables parental control and workplace productivity by restricting specific domains.",
+      "Blocks/unblocks websites instantly by editing the /etc/hosts file with safe routing configurations.",
+      "Includes instant DNS cache flushing features to ensure configurations apply globally on the host OS."
+    ],
+    techStack: ["Python", "Linux System API", "DNS Utilities", "Shell Scripting"],
+    githubUrl: "https://github.com/white-venom",
+    category: "personal"
+  },
+  {
+    id: "caakanksha",
+    title: "CA Akanksha Portal",
+    subtitle: "Full-Stack CA Firm Portal & CMS",
+    description: "A secure, client-facing Chartered Accountant portal featuring role-based access control (RBAC), secure document uploads, and Gemini AI-powered automated SEO blog generation.",
+    details: [
+      "Implemented a secure client dashboard with document upload and tracking.",
+      "Developed a custom CMS allowing one-click automated SEO blog drafts generated via Gemini API.",
+      "Constructed strict role-based access control protecting confidential financial documents."
+    ],
+    techStack: ["React", "Express", "Node.js", "Gemini API", "Supabase", "Tailwind CSS"],
+    liveUrl: "https://caakanksha.com",
+    category: "client",
+    reviews: [
+      {
+        clientName: "Akanksha Shashank",
+        clientRole: "Founder, CA Akanksha & Associates",
+        comment: "Sujeet built a brilliant portal for our firm. Our clients can now upload their files securely, and the AI blog generator saves us hours of content writing every week. Exceptional engineering!",
+        rating: 5
+      }
+    ]
+  },
+  {
+    id: "xcplllp",
+    title: "XCPL Corporate Platform",
+    subtitle: "Enterprise Portal & Scheduling Hub",
+    description: "A premium corporate web platform integrated with an AI-powered conversational chatbot, automated Google Calendar client booking, and Razorpay payment gateway integrations.",
+    details: [
+      "Built a custom client intake chatbot powered by generative AI models.",
+      "Integrated Google Calendar API to allow real-time appointment scheduling synchronized across teams.",
+      "Set up seamless Razorpay payments for automated deposit and invoice collection."
+    ],
+    techStack: ["React", "Vite", "Razorpay API", "Google Calendar API", "Tailwind CSS"],
+    liveUrl: "https://xcplllp.com",
+    category: "client",
+    reviews: [
+      {
+        clientName: "Corporate Client",
+        clientRole: "Operations Lead, XCPL LLP",
+        comment: "The booking and payment system works flawlessly. Our customer onboarding has become fully automated, letting us focus on core operations. Highly recommend Sujeet's full-stack expertise.",
+        rating: 5
+      }
+    ]
+  },
+  {
+    id: "vantix",
+    title: "Vantix Trading Bot",
+    subtitle: "Automated Algorithmic Trading Bot",
+    description: "A full-stack algorithmic trading bot executing and backtesting trading strategies on live National Stock Exchange (NSE) data using technical analysis indicators.",
+    details: [
+      "Implements 6 concurrent trading strategies including Opening Range Breakout (ORB), VWAP Mean Reversion, and EMA Crossover.",
+      "Features a robust paper trading engine with SQLite state tracking and real-time PnL monitoring.",
+      "Integrates Gemini AI to perform real-time sentiment analysis on market news to filter high-probability entries."
+    ],
+    techStack: ["Python", "FastAPI", "Next.js", "SQLite", "TA-Lib", "Yahoo Finance API"],
+    githubUrl: "https://github.com/white-venom",
+    category: "personal",
+    reviews: [
+      {
+        clientName: "Market Analyst (Beta Tester)",
+        clientRole: "Quant Researcher",
+        comment: "The latency on signal processing is extremely low. Backtesting ORB strategies on live NSE data with position-sizing rules worked perfectly. Outstanding logic structure.",
+        rating: 5
+      }
+    ]
+  },
+  {
+    id: "resumetrics",
+    title: "Resumetrics Classifier",
+    subtitle: "AI-Powered Resume Classifier (React & R-Engine)",
+    description: "An AI-powered CV checker designed to simplify resume screening. Evaluates resume grammar, layout, and content quality using a dynamic NLP classification engine.",
+    details: [
+      "Features a real-time feedback parser built with React.js frontend.",
+      "Utilizes an advanced resume classifier to score and tag talent categories.",
+      "Constructed a comparison engine offering actionable text optimization tips for job-seekers."
+    ],
+    techStack: ["React.js", "R-Engine", "NLP", "Text Processing APIs"],
+    githubUrl: "https://github.com/white-venom",
+    category: "ai-ml"
+  },
+  {
+    id: "rubberducky",
+    title: "USB Rubber Ducky & iOS Breaker",
+    subtitle: "ATtiny85 Pentesting Payloads",
+    description: "Custom hardware penetration testing payloads designed on ATtiny85 microcontrollers, simulating keyboard injections (Rubber Ducky) and executing iOS passcode brute-forcing benchmarks.",
+    details: [
+      "Programmed Keystroke Injection payloads simulating human typing speeds on target operating systems.",
+      "Built a hardware-level iOS 4-Digit Passcode Breaker for mobile device security analysis.",
+      "Engineered IoT WiFi Cloner & Blocker utilities utilizing ESP32 camera streaming and network testing modules."
+    ],
+    techStack: ["ATtiny85", "C / C++", "ESP32 SDK", "Hardware Security", "Pentesting Tools"],
+    githubUrl: "https://github.com/white-venom",
+    category: "security-iot"
+  },
+  {
+    id: "localfirewall",
+    title: "Intrusion Detection Firewall",
+    subtitle: "NFTables & Snort Network Security",
+    description: "A custom network security firewall and intrusion detection system (IDS) configured on Linux servers to defend against unauthorized penetration scans.",
+    details: [
+      "Deployed automated packet-filtering firewalls using IPTables and NFTables.",
+      "Created custom alert rules inside Snort to flag Nmap scans, SQL injection attempts, and network threats.",
+      "Configured automated security reports based on log file analysis."
+    ],
+    techStack: ["NFTables", "Snort IDS", "Linux Security", "Network Forensics"],
+    category: "security-iot"
+  },
+  {
+    id: "xenelasia",
+    title: "Xenelasia Group",
+    subtitle: "Strategic Advisory & Technology Firm Website",
+    description: "A modern corporate site for a strategic advisory firm spanning digital marketing, virtual CFO services, AI automation, and cyber security consulting, built with an AI-assisted content layer for client intake.",
+    details: [
+      "Built a fast, modern marketing site on React 19 and Vite for a multi-service advisory firm.",
+      "Integrated Gemini AI for dynamic content generation and Razorpay for service payments.",
+      "Structured the site to clearly separate four distinct service lines for enterprise clients."
+    ],
+    techStack: ["React 19", "Vite", "TypeScript", "Gemini API", "Razorpay"],
+    category: "client"
+  },
+  {
+    id: "inkandcotton",
+    title: "Ink & Cotton Club",
+    subtitle: "Scrollytelling Brand Experience for a Textile Label",
+    description: "A premium, animation-led landing page for a textile/fashion brand, built around a single scroll-driven narrative instead of static sections — the same scrollytelling approach used to redesign this portfolio.",
+    details: [
+      "Designed a lightweight React + Vite build optimized purely for scroll-triggered storytelling.",
+      "Produced and integrated custom video/photo assets to support the narrative pacing.",
+      "Kept the dependency footprint minimal to maintain smooth scroll performance on mobile."
+    ],
+    techStack: ["React", "Vite", "Scroll-Driven Animation", "Tailwind CSS"],
+    category: "client"
+  },
+  {
+    id: "einsteinsys",
+    title: "EINSTEIN.sys",
+    subtitle: "Red-Team Security AI Console",
+    description: "An AI-powered security analysis console that pairs local LLMs with Gemini for live reconnaissance and exploitation research — the same flagship engine referenced as BizFlows' advanced backend tooling.",
+    details: [
+      "Built multi-session chat with switchable local Ollama models and Gemini, plus AI-assisted prompt enhancement.",
+      "Implemented persistent session storage and customizable system prompts for focused security analysis workflows.",
+      "Rendered an interactive Three.js console UI on top of an Express backend handling model orchestration."
+    ],
+    techStack: ["React 19", "TypeScript", "Express", "Ollama", "Gemini API", "Three.js"],
+    category: "ai-ml"
+  },
+  {
+    id: "stir",
+    title: "STIR",
+    subtitle: "AI-Powered Scan, Test, Interview & Recruit Platform",
+    description: "A full-stack recruiting platform that parses resumes, scores candidates with AI, and generates tailored interview questions to speed up technical hiring pipelines.",
+    details: [
+      "Built resume parsing for PDF/DOCX using PyMuPDF and python-docx with structured field extraction.",
+      "Used Gemini AI to score and rank candidates and auto-generate role-specific interview questions.",
+      "Shipped a FastAPI backend with MongoDB storage and a React frontend, containerized with Docker."
+    ],
+    techStack: ["FastAPI", "MongoDB", "Gemini API", "React", "Docker"],
+    category: "ai-ml"
+  },
+  {
+    id: "jarvis",
+    title: "Jarvis",
+    subtitle: "Multimodal Voice Assistant with Intruder Sentry Mode",
+    description: "A Python voice assistant combining conversational AI, face recognition, and wake-word detection, including an automated 'Sentry Mode' that detects intruders via webcam and pushes real-time alerts.",
+    details: [
+      "Integrated Gemini for conversation, Porcupine for wake-word triggering, and ElevenLabs for natural TTS responses.",
+      "Built face recognition with MediaPipe for authorized-user detection and Google Drive integration for data sync.",
+      "Engineered 'Sentry Mode': automated camera-based intruder detection with instant Pushbullet push alerts."
+    ],
+    techStack: ["Python", "Gemini API", "MediaPipe", "Porcupine", "ElevenLabs", "Pushbullet API"],
+    category: "security-iot"
+  }
+];
+
+export const skillCategories: SkillCategory[] = [
+  {
+    title: "Cybersecurity",
+    skills: ["Ethical Hacking (CEH)", "OWASP Top 10", "Vulnerability Assessments", "Penetration Testing", "Snort IDS / Wireshark", "Burp Suite / Nmap", "Metasploit / Kali Linux", "NFTables / IPTables Firewalls"],
+    accentColor: "border-emerald-500/30 text-emerald-400 text-shadow-emerald"
+  },
+  {
+    title: "Languages & Core",
+    skills: ["Python", "Java", "C++ / DSA", "SQL (MySQL/SQLite)", "R (Data Visualization)", "TypeScript / JavaScript"],
+    accentColor: "border-cyan-500/30 text-cyan-400 text-shadow-cyan"
+  },
+  {
+    title: "Web & Integrations",
+    skills: ["React.js (Vite / Next.js)", "HTML5 / CSS3", "Express", "Node.js", "FastAPI", "Razorpay / Gemini AI APIs", "Google Calendar API", "Supabase / Vercel"],
+    accentColor: "border-blue-500/30 text-blue-400 text-shadow-blue"
+  },
+  {
+    title: "Hardware, AI & Tools",
+    skills: ["ESP32 / IoT Development", "ATtiny85 microcontrollers", "TensorFlow Machine Learning", "Git / GitHub", "Docker", "Linux / Raspberry Pi", "After Effects", "Premiere Pro Video Editing"],
+    accentColor: "border-purple-500/30 text-purple-400 text-shadow-purple"
+  }
+];
