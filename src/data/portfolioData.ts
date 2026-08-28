@@ -652,6 +652,36 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/tiny-interpreter/",
     githubUrl: "https://github.com/white-venom/tiny-interpreter",
     category: "personal"
+  },
+  {
+    id: "regex-engine",
+    title: "Regex Engine",
+    subtitle: "Thompson NFA — linear-time, no backtracking",
+    description: "A regular-expression engine built from scratch on a Thompson NFA, with a live match highlighter. It never touches the built-in RegExp — and because it walks an NFA instead of backtracking, patterns like (a*)*b that hang other engines match instantly.",
+    details: [
+      "Tokenize → shunting-yard to postfix → Thompson construction → linear-time subset simulation.",
+      "Supports literals, ., character classes, |, groups, and * + ? quantifiers.",
+      "Engine is DOM-free and unit-tested against JavaScript's own RegExp; the pathological (a*)*b case stays ~1ms."
+    ],
+    techStack: ["JavaScript", "NFA / Automata", "Compilers"],
+    liveUrl: "https://white-venom.github.io/regex-engine/",
+    githubUrl: "https://github.com/white-venom/regex-engine",
+    category: "personal"
+  },
+  {
+    id: "neural-net",
+    title: "Neural Net Playground",
+    subtitle: "Autograd + MLP from scratch, live training",
+    description: "A neural network that trains in the browser with no ML libraries — a hand-written reverse-mode autograd engine and an MLP on top. Pick a 2D dataset and watch the decision boundary bend to fit as it learns.",
+    details: [
+      "Reverse-mode automatic differentiation (micrograd-style): every value remembers its op, .backward() walks the graph.",
+      "MLP (neuron → layer → network) built purely on the autograd; standard SGD training loop.",
+      "Gradient-checked against finite differences and shown to actually learn XOR in the tests."
+    ],
+    techStack: ["JavaScript", "Autograd / Backprop", "Neural Networks"],
+    liveUrl: "https://white-venom.github.io/neural-net-playground/",
+    githubUrl: "https://github.com/white-venom/neural-net-playground",
+    category: "ai-ml"
   }
 ];
 
