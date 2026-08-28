@@ -742,6 +742,36 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/markdown-editor/",
     githubUrl: "https://github.com/white-venom/markdown-editor",
     category: "personal"
+  },
+  {
+    id: "fractal-explorer",
+    title: "Fractal Explorer",
+    subtitle: "Zoomable Mandelbrot set",
+    description: "Zoom endlessly into the Mandelbrot set. Every pixel is a point in the complex plane, coloured by how long z stays bounded under z → z² + c — all the infinite structure falls out of that one iteration.",
+    details: [
+      "Per-pixel escape-time rendering straight into an ImageData buffer; smooth colouring removes the banding.",
+      "Zoom-to-cursor, drag-to-pan, adjustable iteration detail, colour palettes.",
+      "Plain canvas — no WebGL, just the arithmetic."
+    ],
+    techStack: ["JavaScript", "Complex Math", "Canvas"],
+    liveUrl: "https://white-venom.github.io/fractal-explorer/",
+    githubUrl: "https://github.com/white-venom/fractal-explorer",
+    category: "personal"
+  },
+  {
+    id: "raycaster",
+    title: "Raycaster",
+    subtitle: "Fake 3D from a 2D grid (Wolfenstein-style)",
+    description: "A first-person raycasting engine — the trick id Software used in Wolfenstein 3D. The world is a flat 2D grid, but one ray per screen column turns it into rooms and corridors you can walk through with WASD.",
+    details: [
+      "DDA ray-march per column to the nearest wall; wall-stripe height is inverse to distance.",
+      "Fisheye correction via cos(rayAngle − playerAngle) and side shading for depth; live minimap.",
+      "No 3D library — grid, trigonometry, and a lot of vertical rectangles."
+    ],
+    techStack: ["JavaScript", "Raycasting", "Canvas"],
+    liveUrl: "https://white-venom.github.io/raycaster/",
+    githubUrl: "https://github.com/white-venom/raycaster",
+    category: "personal"
   }
 ];
 
