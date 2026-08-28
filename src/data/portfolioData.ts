@@ -460,11 +460,11 @@ export const projects: Project[] = [
     subtitle: "Red-Team Security AI Console",
     description: "An AI-powered security analysis console that pairs local LLMs with Gemini for live reconnaissance and exploitation research — the same flagship engine referenced as BizFlows' advanced backend tooling.",
     details: [
-      "Built multi-session chat with switchable local Ollama models and Gemini, plus AI-assisted prompt enhancement.",
-      "Implemented persistent session storage and customizable system prompts for focused security analysis workflows.",
-      "Rendered an interactive Three.js console UI on top of an Express backend handling model orchestration."
+      "Built multi-session chat with switchable local Ollama models and a Gemini fallback, plus AI-assisted prompt enhancement.",
+      "Added RAG over a codebase with a local ChromaDB vector store and hybrid Ollama/Gemini embeddings, streamed over SSE.",
+      "Rendered an interactive react-three-fiber console UI on top of a FastAPI backend handling model orchestration."
     ],
-    techStack: ["React 19", "TypeScript", "Express", "Ollama", "Gemini API", "Three.js"],
+    techStack: ["React 19", "FastAPI", "Ollama", "ChromaDB", "LangChain", "Gemini API"],
     category: "ai-ml"
   },
   {
@@ -492,6 +492,76 @@ export const projects: Project[] = [
     ],
     techStack: ["Python", "Gemini API", "MediaPipe", "Porcupine", "ElevenLabs", "Pushbullet API"],
     category: "security-iot"
+  },
+  {
+    id: "naukrikhoj",
+    title: "NaukriKhoj",
+    subtitle: "AI Job & Internship Console (CV-Graded Pipeline)",
+    description: "A personal job-hunting platform that reads live job boards, grades every posting against your CV with Gemini, tailors CV and cover letter for the strong matches, and tracks each application to an outcome — with a human approval gate before anything is sent.",
+    details: [
+      "Architected 52 API routes over a 22-model Prisma/Postgres schema, ingesting eight job sources with cross-scan de-duplication.",
+      "Used Gemini to grade every posting A–F against a parsed CV and generate source-cited, tailored application documents.",
+      "Integrated Gmail reply detection and Google Calendar scheduling; shipped as a Next.js 14 PWA with lint/type/test CI."
+    ],
+    techStack: ["Next.js 14", "TypeScript", "Prisma", "Postgres", "Gemini API", "Tailwind CSS"],
+    githubUrl: "https://github.com/white-venom",
+    category: "ai-ml"
+  },
+  {
+    id: "securekro",
+    title: "SecureKro",
+    subtitle: "Real-Time Family Safety & Location Platform",
+    description: "A full-stack Android + FastAPI platform for real-time family location sharing, geofenced safe zones, and location history, with a three-role JWT hierarchy (Super Admin / Parent / Child) and a one-tap emergency SOS.",
+    details: [
+      "Built a Kotlin / Jetpack Compose (MVVM) app with a foreground location service, Room offline cache, and Google Maps.",
+      "Engineered a FastAPI + WebSocket backend that streams live locations and pushes server-side geofence-breach alerts.",
+      "Added a real-time Emergency SOS: a child's single tap pushes a critical, buffered alert to the parent with last-known location."
+    ],
+    techStack: ["Kotlin", "Jetpack Compose", "FastAPI", "WebSockets", "Room", "Redis"],
+    githubUrl: "https://github.com/white-venom",
+    category: "security-iot"
+  },
+  {
+    id: "ironclad",
+    title: "IronClad",
+    subtitle: "Pose-Verified Discipline Enforcer (Android)",
+    description: "A fully-offline Android app that gamifies a daily routine behind hard-to-cheat gates — a full-screen alarm you can only silence with ML-Kit pose-verified push-ups, followed by QR-scan and Wi-Fi-drop checkpoints, all tracked as an RPG.",
+    details: [
+      "Implemented push-up rep counting with ML Kit Pose Detection plus accelerometer verification to reject shake / tap cheats.",
+      "Built full-screen overlay alarms via AlarmManager and SYSTEM_ALERT_WINDOW that survive home / back / app-switch.",
+      "Persisted streaks, XP, and session logs offline in Room; Wi-Fi-drop detection confirms genuine cycling sessions."
+    ],
+    techStack: ["Kotlin", "ML Kit Pose", "AlarmManager", "SensorManager", "Room"],
+    githubUrl: "https://github.com/white-venom",
+    category: "security-iot"
+  },
+  {
+    id: "multimodal",
+    title: "Multimodal Sentiment Analysis",
+    subtitle: "BERT + ResNet-50 Fusion Classifier",
+    description: "A deep-learning model that fuses a BERT text encoder with a ResNet-50 image encoder to classify sentiment from text and image jointly — catching the cases where the picture carries the signal the caption hides.",
+    details: [
+      "Fused 768-d BERT and 2048-d ResNet-50 feature vectors into a joint Positive / Neutral / Negative classification head.",
+      "Swapped the ResNet classification layer for an identity layer to extract visual features for late fusion.",
+      "Trained in Colab and packaged a runnable, end-to-end inference demo for local use."
+    ],
+    techStack: ["PyTorch", "BERT", "ResNet-50", "Transformers", "Python"],
+    githubUrl: "https://github.com/white-venom",
+    category: "ai-ml"
+  },
+  {
+    id: "minipython",
+    title: "Python Lab Collection",
+    subtitle: "Games, Computer Vision & Automation Tooling",
+    description: "A collection of four finished, runnable Python builds: Snake and Flappy Bird (with playable web builds), an OpenCV face-detection tool, and TYPEX Pro — a tactical auto-typer with turbo, natural, and stealth modes.",
+    details: [
+      "Shipped two Pygame arcade games compiled to browser-playable web builds with sound and persistent high scores.",
+      "Built real-time and image-based face detection on OpenCV Haar cascades.",
+      "Engineered TYPEX Pro, a CustomTkinter automation tool with human-like typing patterns and randomized stealth delays."
+    ],
+    techStack: ["Python", "Pygame", "OpenCV", "CustomTkinter", "PyAutoGUI"],
+    githubUrl: "https://github.com/white-venom",
+    category: "personal"
   }
 ];
 

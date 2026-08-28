@@ -62,11 +62,16 @@ const PROJECT_CLUSTERS: Record<string, Cluster> = {
   einsteinsys: 'ai-ml',
   stir: 'ai-ml',
   vantix: 'ai-ml',
+  naukrikhoj: 'ai-ml',
+  multimodal: 'ai-ml',
+  minipython: 'ai-ml',
   rubberducky: 'security-iot',
   localfirewall: 'security-iot',
   netshield: 'security-iot',
   jarvis: 'security-iot',
   certvault: 'security-iot',
+  securekro: 'security-iot',
+  ironclad: 'security-iot',
 };
 
 export default function App() {
