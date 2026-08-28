@@ -1,14 +1,48 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { profileInfo, projects, Project } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
+import UfoShooter from './games/UfoShooter';
 import './both.css';
 
-const TYPE_TEXT = "Glad you stopped by. I build secure, full-stack products — and break them for fun. Here's everything.";
+const TYPE_TEXT = "Glad you stopped in. I build products, then I try to break them. So — what are we building?";
+
+// PLACEHOLDER asset (Mainframe template demo) — replace with your own AI-generated video.
+const HERO_VIDEO =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260530_042513_df96a13b-6155-4f6e-8b93-c9dee66fba08.mp4';
+const SENSITIVITY = 0.8;
 
 export default function BothMode() {
   const [typed, setTyped] = useState('');
   const [done, setDone] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Mainframe hero: scrub the video with horizontal mouse movement.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    let prevX: number | null = null;
+    let target = 0;
+    let seeking = false;
+    const doSeek = () => {
+      if (!video.duration || Number.isNaN(video.duration)) return;
+      if (Math.abs(video.currentTime - target) < 0.01) { seeking = false; return; }
+      seeking = true;
+      video.currentTime = target;
+    };
+    const onMove = (e: MouseEvent) => {
+      if (prevX === null) { prevX = e.clientX; return; }
+      const delta = e.clientX - prevX;
+      prevX = e.clientX;
+      const dur = video.duration || 0;
+      target = Math.max(0, Math.min(dur, target + (delta / window.innerWidth) * SENSITIVITY * dur));
+      if (!seeking) doSeek();
+    };
+    const onSeeked = () => { doSeek(); };
+    window.addEventListener('mousemove', onMove);
+    video.addEventListener('seeked', onSeeked);
+    return () => { window.removeEventListener('mousemove', onMove); video.removeEventListener('seeked', onSeeked); };
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,21 +72,25 @@ export default function BothMode() {
       </div>
 
       <section className="bhero">
-        <div className="bhero__grain" />
+        {/* Mainframe hero — scrub the video by moving the mouse horizontally */}
+        <video className="bhero__video" ref={videoRef} src={HERO_VIDEO} muted playsInline preload="auto" />
+        <div className="bhero__scrim" />
+
         <div className="wrap">
           <div className="bhero__inner">
-            <div className="bhero__intro">Hi, I'm Sujeet —<br />software engineer &amp; certified ethical hacker.</div>
+            <div className="bhero__intro">Hey there, meet the merged build —<br />Sujeet Kansal: shipping engineer &amp; certified ethical hacker, one process.</div>
             <p className="bhero__type">
               {typed}{!done && <span className="bhero__cursor" />}
             </p>
             <div className="bhero__pills">
-              <Link to="/dev" className="b-pill">See what I build</Link>
-              <Link to="/hack" className="b-pill">See what I break</Link>
+              <Link to="/dev" className="b-pill">Ship a product</Link>
+              <Link to="/hack" className="b-pill">Break a product</Link>
               <a href={profileInfo.resumeUrl} download className="b-pill">Résumé</a>
-              <button className="b-pill b-pill--out" onClick={copyEmail}>Copy: {profileInfo.email}</button>
+              <button className="b-pill b-pill--out" onClick={copyEmail}>Reach me: {profileInfo.email} ⧉</button>
             </div>
           </div>
         </div>
+        <div className="bhero__hint">move your mouse horizontally ⟷</div>
       </section>
 
       <section id="work" className="bwork">
@@ -73,6 +111,13 @@ export default function BothMode() {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bwork" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="bwork__head"><h2>Break time</h2><span>defend the grid — move the mouse, click to shoot</span></div>
+          <div style={{ maxWidth: 360, color: '#111' }}><UfoShooter /></div>
         </div>
       </section>
 

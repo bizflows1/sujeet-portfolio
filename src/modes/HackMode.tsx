@@ -2,13 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { profileInfo, projects, skillCategories, Project } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
+import FlappyBird from './games/FlappyBird';
+import DinoRun from './games/DinoRun';
 import './hack.css';
 
 const BOOT_LINES = [
-  '> initializing secure shell…',
-  '> handshake … [OK]',
-  '> establishing encrypted tunnel … [OK]',
-  '> target: sujeet.portfolio',
+  '> establishing uplink ...............  [OK]',
+  '> bypassing WAF ....................  [OK]',
+  '> spoofing MAC :: de:ad:be:ef:13:37',
+  '> injecting payload ................  [OK]',
+  '> rootkit handshake ................  [OK]',
+  '> locating target :: sujeet.kansal',
 ];
 
 const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
@@ -30,14 +34,17 @@ export default function HackMode() {
   });
   const cyberSkills = skillCategories.find((c) => c.title === 'Cybersecurity');
 
-  // Boot transition auto-dismiss + skip
+  // Boot transition auto-dismiss + skip.
+  // NOTE: no window "click" listener — the gate button's own click would bubble
+  // here on mount and instantly skip the whole sequence. Skip via the overlay's
+  // onClick or a keypress instead.
   useEffect(() => {
     if (reduced) return;
-    const t = setTimeout(() => setBooted(true), 2600);
+    const t = setTimeout(() => setBooted(true), 3400);
     const skip = () => setBooted(true);
-    window.addEventListener('keydown', skip);
-    window.addEventListener('click', skip, { once: true });
-    return () => { clearTimeout(t); window.removeEventListener('keydown', skip); };
+    // arm the keyboard-skip only after a beat so it can't fire from navigation
+    const arm = setTimeout(() => window.addEventListener('keydown', skip), 600);
+    return () => { clearTimeout(t); clearTimeout(arm); window.removeEventListener('keydown', skip); };
   }, [reduced]);
 
   // Konami easter egg
@@ -158,6 +165,15 @@ export default function HackMode() {
             </div>
           </section>
         )}
+
+        {/* Arcade */}
+        <section id="arcade" className="sec">
+          <div className="sec__head"><span>&gt; ARCADE</span><span className="cmd">./games --offline-mode</span></div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 26, alignItems: 'start' }}>
+            <FlappyBird />
+            <DinoRun />
+          </div>
+        </section>
 
         {/* Footer */}
         <footer className="foot">

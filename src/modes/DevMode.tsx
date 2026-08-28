@@ -2,9 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { profileInfo, projects, Project } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
+import CarRace from './games/CarRace';
 import './dev.css';
 
 const HEADLINE = 'I build full-stack, secure products — end to end.';
+
+// PLACEHOLDER assets (Vision Reveal template demo) — replace with your own AI-generated
+// base + "fire" reveal images. Base shows normally; reveal shows under the cursor spotlight.
+const BASE_IMG = 'https://soft-zoom-63098134.figma.site/_assets/v11/5c9f982199fde1d9b85a20e5396f0fa7bacaf9a3.png?w=2560';
+const REVEAL_IMG = 'https://soft-zoom-63098134.figma.site/_assets/v11/6be2165e31648955b4e071f4cf2a50bc572b9bfd.png?w=1536';
 
 export default function DevMode() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,8 +73,8 @@ export default function DevMode() {
       {/* Hero */}
       <main className="devhero" ref={heroRef}>
         <div className="devhero__big"><h2>BUILDER</h2></div>
-        <div className="devhero__photo" style={{ backgroundImage: "url('/sujeet_photo.jpg')" }} />
-        <div className="devhero__reveal" style={{ backgroundImage: "url('/sujeet_photo.jpg')" }} />
+        <div className="devhero__photo" style={{ backgroundImage: `url('${BASE_IMG}')` }} />
+        <div className="devhero__reveal" style={{ backgroundImage: `url('${REVEAL_IMG}')` }} />
         <div className="devhero__content">
           <h1 className="devhero__headline">
             {HEADLINE.split(' ').map((w, i) => (
@@ -101,7 +107,11 @@ export default function DevMode() {
             ))}
           </div>
         </div>
-        <div className="devfoot">© {new Date().getFullYear()} Sujeet Kansal · Builder mode</div>
+        <div className="devwork__inner" style={{ marginTop: 48 }}>
+          <div className="devwork__head"><h2>Coffee break</h2><span>take the wheel — ← → or tap sides to dodge</span></div>
+          <div style={{ maxWidth: 320, margin: '0 auto', color: '#111' }}><CarRace /></div>
+        </div>
+        <div className="devfoot" style={{ marginTop: 40 }}>© {new Date().getFullYear()} Sujeet Kansal · Builder mode</div>
       </section>
 
       <ModeSwitch current="dev" />
