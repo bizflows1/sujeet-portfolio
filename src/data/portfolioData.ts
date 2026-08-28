@@ -802,6 +802,21 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/sudoku-solver/",
     githubUrl: "https://github.com/white-venom/sudoku-solver",
     category: "personal"
+  },
+  {
+    id: "verlet",
+    title: "Verlet Physics",
+    subtitle: "Cloth & rope from points and sticks",
+    description: "A physics sandbox with no physics library — cloth, rope, nets and bridges built from Verlet-integrated points and distance-constraint sticks. Drag the fabric, or switch to the cut tool and slice it.",
+    details: [
+      "Verlet integration: a point stores its previous position, so velocity is implicit and the step is a couple of lines.",
+      "Sticks are distance constraints, solved a few times per frame for stiffness; some points pinned so gravity has something to pull on.",
+      "Drag and a segment-intersection cut tool; plain canvas."
+    ],
+    techStack: ["JavaScript", "Physics / Verlet", "Canvas"],
+    liveUrl: "https://white-venom.github.io/verlet-physics/",
+    githubUrl: "https://github.com/white-venom/verlet-physics",
+    category: "personal"
   }
 ];
 
