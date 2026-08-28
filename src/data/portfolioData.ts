@@ -637,6 +637,21 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/mini-spreadsheet/",
     githubUrl: "https://github.com/white-venom/mini-spreadsheet",
     category: "personal"
+  },
+  {
+    id: "tiny-interpreter",
+    title: "spark — a Tiny Language",
+    subtitle: "Lexer, parser & tree-walking interpreter",
+    description: "A small dynamically-typed programming language that runs in the browser — write code, run it. A real lexer → recursive-descent parser → tree-walking interpreter, with variables, control flow, and first-class functions that support closures and recursion.",
+    details: [
+      "Recursive-descent parser with precedence climbing; environment-chain scoping; closures capture their defining scope.",
+      "`return` unwinds via exceptions and a step-counter turns infinite loops into a clean error instead of a frozen tab.",
+      "DOM-free interpreter unit-tested in node (arithmetic, recursion, closures, error cases)."
+    ],
+    techStack: ["JavaScript", "Lexer / Parser", "Interpreter"],
+    liveUrl: "https://white-venom.github.io/tiny-interpreter/",
+    githubUrl: "https://github.com/white-venom/tiny-interpreter",
+    category: "personal"
   }
 ];
 
