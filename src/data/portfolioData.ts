@@ -727,6 +727,21 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/boids-flocking/",
     githubUrl: "https://github.com/white-venom/boids-flocking",
     category: "personal"
+  },
+  {
+    id: "markdown-editor",
+    title: "Markdown Editor",
+    subtitle: "Live editor with a from-scratch parser",
+    description: "A live Markdown editor — type on the left, rendered on the right. The Markdown-to-HTML converter is written by hand (no marked/showdown): headings, lists, blockquotes, fenced code, emphasis, links and images.",
+    details: [
+      "Block + inline parser; escapes HTML before inserting its own tags, so pasted markup is inert (no XSS).",
+      "Code spans are extracted first so ** inside `code` isn't turned into bold.",
+      "DOM-free converter unit-tested in node; editor has live preview, word count, copy-HTML, localStorage."
+    ],
+    techStack: ["JavaScript", "Parsing", "DOM"],
+    liveUrl: "https://white-venom.github.io/markdown-editor/",
+    githubUrl: "https://github.com/white-venom/markdown-editor",
+    category: "personal"
   }
 ];
 
