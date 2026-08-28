@@ -787,6 +787,21 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/text-diff/",
     githubUrl: "https://github.com/white-venom/text-diff",
     category: "personal"
+  },
+  {
+    id: "sudoku",
+    title: "Sudoku Solver",
+    subtitle: "Backtracking solver + generator",
+    description: "Type in a Sudoku and solve it, or generate a fresh one — and with animate on, watch the depth-first search guess digits and back out of dead ends in real time.",
+    details: [
+      "Backtracking with row/column/box constraint pruning; even the hardest puzzles solve instantly.",
+      "Animated step-replay of the search, plus a puzzle generator (fill a board, then remove clues).",
+      "DOM-free solver tested in node against a known puzzle, a very hard one, and an empty board."
+    ],
+    techStack: ["JavaScript", "Backtracking", "Constraint Search"],
+    liveUrl: "https://white-venom.github.io/sudoku-solver/",
+    githubUrl: "https://github.com/white-venom/sudoku-solver",
+    category: "personal"
   }
 ];
 
