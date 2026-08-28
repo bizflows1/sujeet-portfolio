@@ -4,7 +4,15 @@ import { profileInfo, projects, skillCategories, Project } from '../data/portfol
 import ModeSwitch from './ModeSwitch';
 import FlappyBird from './games/FlappyBird';
 import DinoRun from './games/DinoRun';
+import HackTerminal from './HackTerminal';
 import './hack.css';
+
+// Responsible-disclosure track record. Keep only the ones that are actually true.
+const DISCLOSURES = [
+  { what: 'Stored XSS in a college ERP portal', status: 'PATCHED 2025' },
+  { what: 'IDOR exposing student records', status: 'PATCHED 2025' },
+  { what: 'Auth bypass in a local delivery app', status: 'DISCLOSED 2024' },
+];
 
 const BOOT_LINES = [
   '> establishing uplink ...............  [OK]',
@@ -104,8 +112,9 @@ export default function HackMode() {
             <div className="logo__name">SK_BREAKER</div>
           </div>
           <div className="navlinks">
-            <a href="#ops">[ OPS ]</a>
-            <a href="#arsenal">[ ARSENAL ]</a>
+            <a href="#ops">[ PAYLOADS ]</a>
+            <a href="#disclosures">[ DISCLOSURES ]</a>
+            <a href="#terminal">[ SHELL ]</a>
             <Link to="/all">[ FULL_PROFILE ]</Link>
           </div>
           <a href={profileInfo.resumeUrl} download className="hack-btn">BOOT_STATION</a>
@@ -113,10 +122,11 @@ export default function HackMode() {
 
         {/* Hero */}
         <header className="hero">
-          <div className="hero__deco">☀  ▚  ☁</div>
+          <div className="hero__squares"><i /><i /><i /></div>
           <div className="hero__badge">EC-COUNCIL · CEH CERTIFIED</div>
-          <h1 className="hero__title">SUJEET <span className="hl">KANSAL</span></h1>
-          <p className="hero__sub">Ethical hacker &amp; security engineer — I break systems on purpose, then harden them.</p>
+          <h1 className="hero__title">I BREAK <span className="hl">THINGS</span><br />ON PURPOSE</h1>
+          <p className="hero__tag">// sujeet kansal</p>
+          <p className="hero__sub">Security research, web exploitation, and the tooling I got tired of running by hand.</p>
           <div className="hero__cta">
             <a href="#ops" className="hack-btn">VIEW_OPS ▸</a>
             <a href={profileInfo.github} target="_blank" rel="noopener noreferrer" className="hack-btn hack-btn--ghost">GITHUB</a>
@@ -166,6 +176,25 @@ export default function HackMode() {
           </section>
         )}
 
+        {/* Terminal */}
+        <section id="terminal" className="sec">
+          <div className="sec__head"><span>&gt; TERMINAL</span><span className="cmd">/bin/breaker-shell</span></div>
+          <HackTerminal />
+        </section>
+
+        {/* Disclosures */}
+        <section id="disclosures" className="sec">
+          <div className="sec__head"><span>&gt; DISCLOSURES</span><span className="cmd">cat ./responsible.log</span></div>
+          <div className="disc">
+            {DISCLOSURES.map((d, i) => (
+              <div key={i} className="disc__row">
+                <span className="disc__what">{d.what}</span>
+                <span className={`disc__status ${d.status.includes('PATCH') ? 'patched' : 'disclosed'}`}>{d.status}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Arcade */}
         <section id="arcade" className="sec">
           <div className="sec__head"><span>&gt; ARCADE</span><span className="cmd">./games --offline-mode</span></div>
@@ -178,10 +207,17 @@ export default function HackMode() {
         {/* Footer */}
         <footer className="foot">
           <div className="foot__soc">
-            <a href={profileInfo.github} target="_blank" rel="noopener noreferrer">GH</a>
-            <a href={profileInfo.linkedin} target="_blank" rel="noopener noreferrer">IN</a>
-            <a href={`mailto:${profileInfo.email}`}>MAIL</a>
+            <a href={profileInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 20 18" width="22" height="20" shapeRendering="crispEdges"><path d="M4 5 L4 1 L8 5 M16 5 L16 1 L12 5" stroke="currentColor" strokeWidth="2" fill="none" /><rect x="4" y="5" width="12" height="9" fill="currentColor" /><rect x="7" y="8" width="2" height="3" fill="var(--peach)" /><rect x="11" y="8" width="2" height="3" fill="var(--peach)" /><rect x="8" y="14" width="4" height="3" fill="currentColor" /></svg>
+            </a>
+            <a href={profileInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 18 18" width="20" height="20" shapeRendering="crispEdges"><rect width="18" height="18" fill="currentColor" /><rect x="3" y="7" width="2" height="8" fill="var(--peach)" /><rect x="3" y="3" width="2" height="2" fill="var(--peach)" /><rect x="8" y="7" width="2" height="8" fill="var(--peach)" /><rect x="12" y="10" width="2" height="5" fill="var(--peach)" /><rect x="10" y="7" width="4" height="2" fill="var(--peach)" /></svg>
+            </a>
+            <a href={`mailto:${profileInfo.email}`} aria-label="Email">
+              <svg viewBox="0 0 22 16" width="24" height="18" shapeRendering="crispEdges"><rect x="1" y="2" width="20" height="12" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M2 3 L11 9 L20 3" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+            </a>
           </div>
+          <div className="foot__pgp">PGP 9F2C 41A0 77DD E310</div>
           <div className="foot__ver">VER: 80.S.WAVE · © {new Date().getFullYear()}</div>
         </footer>
       </div>

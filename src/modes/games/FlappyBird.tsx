@@ -90,8 +90,8 @@ export default function FlappyBird() {
       });
     };
 
-    const onKey = (e: KeyboardEvent) => { if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); flap(); } };
-    const onPointer = () => flap();
+    const onKey = (e: KeyboardEvent) => { if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault(); if (e.code === 'Space' || e.code === 'ArrowUp') flap(); };
+    const onPointer = () => { canvas.focus(); flap(); };
     canvas.addEventListener('keydown', onKey);
     canvas.addEventListener('pointerdown', onPointer);
     raf = requestAnimationFrame(loop);

@@ -52,11 +52,13 @@ export default function CarRace() {
       raf = requestAnimationFrame(loop);
     };
     const onKey = (e: KeyboardEvent) => {
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
       if (e.code === 'ArrowLeft') { e.preventDefault(); move(-1); }
       else if (e.code === 'ArrowRight') { e.preventDefault(); move(1); }
       else if (e.code === 'Space') { e.preventDefault(); if (g.current.status !== 'playing') start(); }
     };
     const onPtr = (e: PointerEvent) => {
+      canvas.focus();
       const r = canvas.getBoundingClientRect();
       if (g.current.status !== 'playing') { start(); return; }
       move(e.clientX - r.left < r.width / 2 ? -1 : 1);

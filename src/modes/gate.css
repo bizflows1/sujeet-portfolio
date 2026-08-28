@@ -1,14 +1,14 @@
 /* ===== Gate — deliberately retro 90s "Home Page" ===== */
 .gate {
   min-height: 100vh; background: #d9d9d9; color: #000;
-  font-family: "Times New Roman", Times, serif; font-size: 17px;
+  font-family: "Times New Roman", Times, serif; font-size: 15px;
   padding: 0; display: flex; flex-direction: column;
 }
 .gate__banner { background: #000080; color: #fff; text-align: center; font-family: "Courier New", monospace; font-weight: bold; font-size: 13px; letter-spacing: 1px; padding: 6px 8px; }
 .gate__page { background: #fff; border: 1px solid #000; max-width: 820px; width: 94%; margin: 12px auto 18px; padding: 18px clamp(16px, 4vw, 40px) 20px; }
 
 .gate__title { text-align: center; }
-.gate__title h1 { color: #00008b; font-size: clamp(26px, 4.6vw, 42px); text-decoration: underline; margin: 6px 0; font-weight: bold; }
+.gate__title h1 { color: #00008b; font-size: clamp(30px, 5vw, 44px); text-decoration: underline; margin: 6px 0; font-weight: bold; }
 .gate__title p { font-style: italic; margin: 0 0 4px; }
 .gate hr { border: none; border-top: 1px solid #999; margin: 14px 0; }
 
@@ -28,10 +28,10 @@
 .gate__introtext b { }
 
 .gate__choose { text-align: center; }
-.gate__choose h2 { font-size: 20px; margin: 0 0 4px; }
-.gate__choose .note { color: #777; font-size: 14px; margin: 0 0 18px; }
+.gate__choose h2 { font-size: 15px; margin: 0 0 4px; }
+.gate__choose .note { color: #606060; font-size: 12px; margin: 0 0 18px; }
 .gate__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-.gate__btn { font-family: "Times New Roman", serif; font-size: 18px; padding: 12px 26px; cursor: pointer;
+.gate__btn { font-family: "Times New Roman", serif; font-size: 17px; padding: 9px 20px; cursor: pointer;
   background: #d4d0c8; color: #000; border: 2px outset #f4f2ee; box-shadow: 1px 1px 0 #808080; }
 .gate__btn:active { border-style: inset; }
 .gate__btn--danger { color: #8b0000; }
@@ -45,3 +45,10 @@
 .gate__resume a { color: #00008b; text-decoration: underline; }
 @keyframes gateBlink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .gate__uc { animation: none; } }
+
+/* ---- Mobile ---- */
+@media (max-width: 560px) {
+  .gate__intro { justify-content: center; }
+  .gate__btns { flex-direction: column; align-items: stretch; }
+  .gate__title h1 { font-size: 30px; }
+}

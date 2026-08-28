@@ -144,3 +144,31 @@
 .m-hack .disc__status.patched { background: var(--mint); }
 .m-hack .disc__status.disclosed { background: var(--coral); }
 .m-hack .foot__pgp { font-family: 'VT323', monospace; font-size: 16px; opacity: .8; }
+
+/* ---- Interactive terminal ---- */
+.m-hack .term { border: 4px solid var(--ink); background: #12101a; box-shadow: 6px 6px 0 var(--ink), 12px 12px 0 var(--coral); font-family: 'VT323', monospace; max-width: 760px; }
+.m-hack .term__bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--ink); }
+.m-hack .term__bar .dot { width: 12px; height: 12px; border-radius: 50%; }
+.m-hack .dot.r { background: #ff6b6b; } .m-hack .dot.y { background: var(--peach); } .m-hack .dot.g { background: var(--mint); }
+.m-hack .term__title { color: var(--bg); font-family: 'Press Start 2P', monospace; font-size: 9px; margin-left: 8px; }
+.m-hack .term__body { padding: 14px; height: 320px; overflow-y: auto; font-size: 19px; line-height: 1.32; cursor: text; }
+.m-hack .term__prompt { color: #5bd6ff; }
+.m-hack .term__out { color: #9ff0c0; white-space: pre-wrap; }
+.m-hack .term__in { color: #efe6ff; }
+.m-hack .term__line { display: flex; align-items: baseline; }
+.m-hack .term__line input { flex: 1; background: transparent; border: none; outline: none; color: #7CFC9A; font-family: 'VT323', monospace; font-size: 19px; caret-color: #7CFC9A; }
+
+/* ---- Mobile ---- */
+@media (max-width: 620px) {
+  .m-hack { font-size: 18px; }
+  .m-hack .hero { padding-top: 40px; }
+  .m-hack .hero__title { font-size: clamp(16px, 6.4vw, 26px); }
+  .m-hack .hero__sub { font-size: 18px; }
+  .m-hack .hero__squares i { width: 20px; height: 20px; }
+  .m-hack .nav { gap: 10px; }
+  .m-hack .logo__name { font-size: 11px; }
+  .m-hack .hack-btn { font-size: 10px; padding: 11px 12px; }
+  .m-hack .term__body { height: 260px; font-size: 17px; }
+  .m-hack .disc__row { grid-template-columns: 1fr; }
+  .m-hack .disc__status { justify-self: start; }
+}

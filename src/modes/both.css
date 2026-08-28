@@ -61,3 +61,21 @@
 .m-both .bhero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% center; z-index: 0; }
 .m-both .bhero__hint { position: absolute; left: clamp(18px, 4vw, 40px); bottom: 22px; z-index: 2; font-size: 13px; color: var(--dim); letter-spacing: .04em; }
 @media (max-width: 760px) { .m-both .bhero__video { opacity: .45; object-position: 70% center; } }
+
+/* Entrance — two panels split apart on load */
+.m-both .both-enter { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+.m-both .both-enter span { position: absolute; left: 0; right: 0; height: 50.2%; background: #111; }
+.m-both .both-enter span:first-child { top: 0; transform-origin: top; animation: bothTop .85s cubic-bezier(.85,0,.15,1) forwards; }
+.m-both .both-enter span:last-child { bottom: 0; animation: bothBot .85s cubic-bezier(.85,0,.15,1) forwards; }
+@keyframes bothTop { to { transform: translateY(-101%); } }
+@keyframes bothBot { to { transform: translateY(101%); } }
+@media (prefers-reduced-motion: reduce) { .m-both .both-enter { display: none; } }
+
+/* ---- Mobile ---- */
+@media (max-width: 620px) {
+  .m-both .bhero__inner { max-width: 100%; }
+  .m-both .bhero__type { font-size: 20px; min-height: 70px; }
+  .m-both .bhero__intro { font-size: 18px; }
+  .m-both .b-pill { font-size: 13px; padding: 8px 14px; }
+  .m-both .bhero__hint { font-size: 11px; }
+}

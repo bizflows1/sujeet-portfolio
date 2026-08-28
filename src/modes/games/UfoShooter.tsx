@@ -60,12 +60,13 @@ export default function UfoShooter() {
       raf = requestAnimationFrame(loop);
     };
     const onKey = (e: KeyboardEvent) => {
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
       if (e.code === 'ArrowLeft') { e.preventDefault(); s.px = Math.max(16, s.px - 22); }
       else if (e.code === 'ArrowRight') { e.preventDefault(); s.px = Math.min(W - 16, s.px + 22); }
       else if (e.code === 'Space') { e.preventDefault(); shoot(); }
     };
     const onMove = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); s.px = Math.max(16, Math.min(W - 16, ((e.clientX - r.left) / r.width) * W)); };
-    const onDown = () => shoot();
+    const onDown = () => { canvas.focus(); shoot(); };
     canvas.addEventListener('keydown', onKey); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerdown', onDown);
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); canvas.removeEventListener('keydown', onKey); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerdown', onDown); };

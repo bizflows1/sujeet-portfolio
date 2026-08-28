@@ -54,8 +54,8 @@ export default function DinoRun() {
       ctx.fillText(String(s.score).padStart(5, '0'), W - 12, 26);
       raf = requestAnimationFrame(loop);
     };
-    const onKey = (e: KeyboardEvent) => { if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); jump(); } };
-    const onPtr = () => jump();
+    const onKey = (e: KeyboardEvent) => { if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault(); if (e.code === 'Space' || e.code === 'ArrowUp') jump(); };
+    const onPtr = () => { canvas.focus(); jump(); };
     canvas.addEventListener('keydown', onKey); canvas.addEventListener('pointerdown', onPtr);
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); canvas.removeEventListener('keydown', onKey); canvas.removeEventListener('pointerdown', onPtr); };

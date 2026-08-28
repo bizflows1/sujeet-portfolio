@@ -61,6 +61,9 @@ export default function BothMode() {
 
   return (
     <div className="m-both">
+      {/* entrance: two panels split apart to reveal the page */}
+      <div className="both-enter" aria-hidden="true"><span /><span /></div>
+
       <div className="bnav">
         <Link to="/" className="bnav__logo">Sujeet Kansal<span style={{ color: 'var(--dim)' }}>✳</span></Link>
         <div className="bnav__links">

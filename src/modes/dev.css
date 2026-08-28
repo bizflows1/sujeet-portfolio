@@ -83,3 +83,11 @@
 @media (prefers-reduced-motion: reduce) {
   .dev-splash, .dev-splash__box, .m-dev .devhero__big h2, .m-dev .devhero__photo, .m-dev .word, .m-dev .devhero__cta { animation: none !important; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 }
+
+/* ---- Mobile ---- */
+@media (max-width: 620px) {
+  .m-dev .devhero__headline { font-size: 20px; }
+  .m-dev .devhero__big h2 { font-size: clamp(90px, 30vw, 200px); }
+  .m-dev .devhero__content { padding-bottom: clamp(120px, 20vh, 180px); }
+  .m-dev .menu nav a { font-size: 30px; }
+}
