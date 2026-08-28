@@ -772,6 +772,21 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/raycaster/",
     githubUrl: "https://github.com/white-venom/raycaster",
     category: "personal"
+  },
+  {
+    id: "text-diff",
+    title: "Text Diff",
+    subtitle: "LCS line diff, like git",
+    description: "Paste two versions of some text and see the minimal set of changes — added lines in green, removed in red — computed with a longest-common-subsequence table, the same idea behind git diff.",
+    details: [
+      "LCS-length DP over the two line arrays, then a walk that emits the smallest add/delete sequence.",
+      "Only genuinely changed lines get marked — not everything after the first difference.",
+      "DOM-free engine unit-tested in node, including a check that applying the diff reconstructs the new text."
+    ],
+    techStack: ["JavaScript", "Dynamic Programming", "LCS"],
+    liveUrl: "https://white-venom.github.io/text-diff/",
+    githubUrl: "https://github.com/white-venom/text-diff",
+    category: "personal"
   }
 ];
 
