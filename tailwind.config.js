@@ -18,9 +18,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Space Grotesk', 'sans-serif'],
-        display: ['Syncopate', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Hanken Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Archivo', 'Arial Narrow', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
       },
       animation: {
         'glow-pulse': 'glowPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
