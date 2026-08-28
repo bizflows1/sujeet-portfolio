@@ -682,6 +682,51 @@ export const projects: Project[] = [
     liveUrl: "https://white-venom.github.io/neural-net-playground/",
     githubUrl: "https://github.com/white-venom/neural-net-playground",
     category: "ai-ml"
+  },
+  {
+    id: "huffman",
+    title: "Huffman Coding",
+    subtitle: "Compression, visualized",
+    description: "Type text and watch it compress — the code table, the encoded bit-string, the bits saved, and the Huffman tree the codes came from. Frequent characters get short codes, rare ones long, so typical text ends up 40–60% smaller.",
+    details: [
+      "Greedy tree construction (repeatedly merge the two least-frequent nodes) → prefix codes → encode/decode.",
+      "Live SVG of the tree; a running check that the bits decode back exactly.",
+      "DOM-free engine round-trip tested in node, including single-symbol and one-character edge cases."
+    ],
+    techStack: ["JavaScript", "Greedy / Trees", "SVG"],
+    liveUrl: "https://white-venom.github.io/huffman-coding/",
+    githubUrl: "https://github.com/white-venom/huffman-coding",
+    category: "personal"
+  },
+  {
+    id: "game-of-life",
+    title: "Game of Life",
+    subtitle: "Conway's cellular automaton",
+    description: "Conway's Game of Life — draw cells, stamp patterns like the Gosper glider gun, and watch complex behaviour emerge from four tiny rules. The grid wraps at the edges.",
+    details: [
+      "Toroidal grid on a Uint8Array with double-buffered stepping — no per-cell allocation.",
+      "Draw with the mouse, stamp patterns (glider, LWSS, pulsar, glider gun), randomise.",
+      "Rules verified in a node test: a block stays put, a blinker oscillates, a glider translates by (1,1)."
+    ],
+    techStack: ["JavaScript", "Cellular Automata", "Canvas"],
+    liveUrl: "https://white-venom.github.io/game-of-life/",
+    githubUrl: "https://github.com/white-venom/game-of-life",
+    category: "personal"
+  },
+  {
+    id: "boids",
+    title: "Boids",
+    subtitle: "Emergent flocking simulation",
+    description: "A flocking simulation where a whole flock emerges from three simple per-bird rules — separation, alignment, cohesion — with no leader. Tune the forces and push the flock around with the mouse.",
+    details: [
+      "Reynolds' 1986 model: each boid steers by neighbours inside its perception radius; forces summed and capped.",
+      "Tunable rule weights, mouse attract/repel, motion trails.",
+      "Plain canvas; the flock is emergent, not scripted."
+    ],
+    techStack: ["JavaScript", "Simulation", "Canvas"],
+    liveUrl: "https://white-venom.github.io/boids-flocking/",
+    githubUrl: "https://github.com/white-venom/boids-flocking",
+    category: "personal"
   }
 ];
 
