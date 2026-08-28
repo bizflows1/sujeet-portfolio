@@ -1,0 +1,123 @@
+/* ===== BREAKER / HACKER mode — 80s soft-brutalist terminal ===== */
+.m-hack {
+  --bg: #e8d5f2;        /* lavender */
+  --peach: #ffd89b;     /* peachy-pink accent */
+  --mint: #a8e6cf;      /* mint highlight */
+  --ink: #4a3b52;       /* deep purple text/border */
+  --coral: #ffb8a1;     /* warm coral second shadow */
+  background: var(--bg); color: var(--ink);
+  font-family: 'VT323', monospace; font-size: 20px; line-height: 1.35;
+  min-height: 100vh; position: relative; overflow-x: hidden;
+}
+.m-hack ::selection { background: var(--ink); color: var(--peach); }
+.m-hack .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.m-hack .pixel { font-family: 'Press Start 2P', monospace; }
+
+/* Scanline overlay */
+.hack-scan {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: repeating-linear-gradient(rgba(232,213,242,0) 0, rgba(232,213,242,0) 2px, rgba(168,230,207,.20) 2px, rgba(168,230,207,.20) 4px);
+}
+
+/* ---- Boot / access transition ---- */
+.hack-boot {
+  position: fixed; inset: 0; z-index: 120; background: #0d0a12; color: var(--mint);
+  font-family: 'VT323', monospace; font-size: 22px; padding: clamp(20px, 6vw, 70px);
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  transition: opacity .4s ease; cursor: pointer;
+}
+.hack-boot.done { opacity: 0; pointer-events: none; }
+.hack-boot__line { white-space: pre-wrap; }
+.hack-boot__grant { font-family: 'Press Start 2P', monospace; font-size: clamp(14px, 3.4vw, 30px); color: var(--peach); margin-top: 18px; line-height: 1.6; }
+.hack-boot__grant .warn { color: #ff6b6b; display: block; margin-top: 12px; animation: hackGlitch .18s steps(2) 6; }
+.hack-boot__skip { position: absolute; bottom: 24px; right: 28px; font-size: 16px; color: #6b6b74; letter-spacing: .1em; }
+@keyframes hackGlitch { 0%{transform:translate(0)} 25%{transform:translate(-2px,1px)} 50%{transform:translate(2px,-1px)} 75%{transform:translate(-1px,-1px)} 100%{transform:translate(0)} }
+
+/* ---- Nav ---- */
+.m-hack .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 4px solid var(--ink); flex-wrap: wrap; }
+.m-hack .logo { display: flex; align-items: center; gap: 12px; }
+.m-hack .logo__box { width: 40px; height: 40px; background: var(--peach); border: 4px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+.m-hack .logo__box span { width: 16px; height: 16px; background: var(--bg); border: 2px solid var(--ink); }
+.m-hack .logo__name { font-family: 'Press Start 2P', monospace; font-size: 13px; }
+.m-hack .navlinks { display: none; gap: 22px; }
+.m-hack .navlinks a { font-size: 22px; letter-spacing: .02em; }
+.m-hack .navlinks a:hover { color: var(--ink); background: var(--mint); }
+@media (min-width: 800px) { .m-hack .navlinks { display: flex; } }
+
+/* ---- Brutalist button ---- */
+.hack-btn {
+  font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--ink);
+  background: var(--peach); border: 2px solid var(--ink); padding: 14px 18px;
+  box-shadow: 0 6px 0 0 var(--coral); cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+  transition: transform .08s, box-shadow .08s; text-transform: uppercase;
+}
+.hack-btn:hover { background: var(--mint); }
+.hack-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 0 var(--coral); }
+.hack-btn--ghost { background: var(--bg); box-shadow: 0 6px 0 0 var(--ink); border-width: 4px; }
+
+/* ---- Hero ---- */
+.m-hack .hero { text-align: center; padding: clamp(40px, 8vw, 90px) 0 clamp(30px, 5vw, 60px); }
+.m-hack .hero__deco { font-size: 40px; letter-spacing: 16px; }
+.m-hack .hero__title { font-family: 'Press Start 2P', monospace; font-size: clamp(20px, 6vw, 48px); line-height: 1.4; margin: 22px 0; animation: hackFlicker 4s infinite; }
+.m-hack .hero__title .hl { color: var(--ink); background: var(--peach); padding: 0 8px; box-shadow: 4px 4px 0 var(--coral); }
+@keyframes hackFlicker { 0%,19%,21%,23%,80%,100%{opacity:1} 20%,22%{opacity:.72} }
+.m-hack .hero__sub { font-size: clamp(22px, 3.4vw, 32px); font-weight: 700; max-width: 40ch; margin: 0 auto; }
+.m-hack .hero__badge { display: inline-block; font-family: 'Press Start 2P', monospace; font-size: 10px; border: 2px solid var(--ink); background: var(--mint); padding: 8px 12px; margin-bottom: 8px; }
+.m-hack .hero__cta { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+
+/* ---- Status sidebars ---- */
+.hack-side { position: fixed; top: 0; bottom: 0; width: 46px; z-index: 40; display: none; align-items: center; justify-content: center; pointer-events: none; }
+.hack-side--l { left: 0; }
+.hack-side--r { right: 0; }
+.hack-side__stack { display: flex; flex-direction: column; gap: 34px; }
+.hack-side__label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: 3px; color: var(--ink); }
+.hack-side__label b { color: var(--ink); background: var(--peach); padding: 4px 2px; }
+.hack-side__line { width: 2px; height: 120px; background: var(--ink); opacity: .4; margin: 8px auto; }
+.hack-side__arrow { text-align: center; opacity: .4; font-size: 18px; }
+@media (min-width: 1120px) { .hack-side { display: flex; } }
+
+/* ---- Section head ---- */
+.m-hack .sec { padding: clamp(30px, 5vw, 60px) 0; }
+.m-hack .sec__head { font-family: 'Press Start 2P', monospace; font-size: clamp(13px, 3vw, 20px); border-bottom: 4px solid var(--ink); padding-bottom: 14px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.m-hack .sec__head .cmd { font-family: 'VT323', monospace; font-size: 20px; color: var(--ink); opacity: .7; }
+
+/* ---- Cards ---- */
+.m-hack .cardgrid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+@media (min-width: 640px) { .m-hack .cardgrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .m-hack .cardgrid { grid-template-columns: 1fr 1fr 1fr; } }
+.hack-card {
+  border: 4px solid var(--ink); background: var(--peach); padding: 22px;
+  box-shadow: 4px 4px 0 0 var(--ink), 8px 8px 0 0 var(--coral);
+  display: flex; flex-direction: column; gap: 12px; cursor: pointer;
+  transition: transform .1s, box-shadow .1s;
+}
+.hack-card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 0 var(--ink), 12px 12px 0 0 var(--coral); }
+.hack-card:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 0 var(--ink), 4px 4px 0 0 var(--coral); }
+.hack-card__no { font-family: 'Press Start 2P', monospace; font-size: 10px; }
+.hack-card__title { font-family: 'Press Start 2P', monospace; font-size: 13px; line-height: 1.5; }
+.hack-card__desc { font-size: 19px; line-height: 1.3; }
+.hack-card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.hack-card__tag { font-size: 16px; border: 2px solid var(--ink); padding: 1px 7px; background: var(--bg); }
+.hack-card--input { background: var(--mint); }
+.hack-card--input .k { font-family: 'Press Start 2P', monospace; font-size: 11px; }
+.hack-card__field { display: flex; gap: 8px; align-items: center; border-bottom: 2px solid var(--ink); }
+.hack-card__field input { flex: 1; background: transparent; border: none; outline: none; font-family: 'VT323', monospace; font-size: 22px; color: var(--ink); padding: 6px 0; }
+.hack-card__field input::placeholder { color: #7a6b82; }
+
+/* ---- Skills strip ---- */
+.m-hack .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.m-hack .skills .s { border: 2px solid var(--ink); background: var(--bg); padding: 6px 10px; font-size: 18px; box-shadow: 3px 3px 0 var(--coral); }
+
+/* ---- Footer ---- */
+.m-hack .foot { border-top: 4px solid var(--coral); margin-top: 40px; padding: 26px 0 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.m-hack .foot__soc { display: flex; gap: 16px; }
+.m-hack .foot__soc a { border: 2px solid var(--ink); padding: 4px 10px; background: var(--peach); font-size: 16px; box-shadow: 2px 2px 0 var(--coral); }
+.m-hack .foot__ver { font-family: 'Press Start 2P', monospace; font-size: 9px; }
+
+/* ---- Easter-egg surveillance flash ---- */
+.hack-egg { position: fixed; inset: 0; z-index: 130; background: rgba(13,10,18,.92); color: #ff6b6b; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-family: 'Press Start 2P', monospace; font-size: clamp(14px, 4vw, 30px); line-height: 1.7; animation: hackGlitch .1s steps(2) 10; }
+.hack-egg small { display: block; color: var(--mint); font-size: 12px; margin-top: 18px; font-family: 'VT323', monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hack .hero__title, .hack-boot__grant .warn, .hack-egg { animation: none !important; }
+}
