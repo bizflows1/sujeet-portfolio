@@ -562,6 +562,81 @@ export const projects: Project[] = [
     techStack: ["Python", "Pygame", "OpenCV", "CustomTkinter", "PyAutoGUI"],
     githubUrl: "https://github.com/white-venom",
     category: "personal"
+  },
+  {
+    id: "chess-engine",
+    title: "Chess Engine",
+    subtitle: "Playable chess with an alpha-beta AI",
+    description: "A chess engine you play in the browser — legal move generation from scratch (verified with perft: 20/400/8902 at depths 1–3), an alpha-beta search opponent with a piece-square evaluation, and a plain-JS board. No libraries.",
+    details: [
+      "Wrote full legal move generation including castling, en passant, promotion and pins; verified against known perft node counts.",
+      "Built a negamax + alpha-beta AI with capture-first move ordering and a material/piece-square evaluation.",
+      "Zero dependencies — the whole thing is three script tags and a bit of CSS."
+    ],
+    techStack: ["JavaScript", "Alpha-Beta", "Canvas/DOM"],
+    liveUrl: "https://white-venom.github.io/chess-engine/",
+    githubUrl: "https://github.com/white-venom/chess-engine",
+    category: "personal"
+  },
+  {
+    id: "pathfinding",
+    title: "Pathfinding Visualizer",
+    subtitle: "BFS · Dijkstra · A* · Greedy, animated",
+    description: "Draw walls, drag the endpoints, and watch four search algorithms find their way across a grid — with a live count of how many cells each one explores, so the value of a heuristic is obvious.",
+    details: [
+      "Implemented BFS, Dijkstra, A* and greedy best-first over one code path with a binary-heap frontier.",
+      "On an open grid A* explores a fraction of BFS for the same optimal path; verified path-optimality in tests.",
+      "Pure DOM grid with animated frontier/visited/path states."
+    ],
+    techStack: ["JavaScript", "A* / Dijkstra", "Binary Heap"],
+    liveUrl: "https://white-venom.github.io/pathfinding-visualizer/",
+    githubUrl: "https://github.com/white-venom/pathfinding-visualizer",
+    category: "personal"
+  },
+  {
+    id: "rubiks-cube",
+    title: "Rubik's Cube",
+    subtitle: "Interactive 3D cube (Three.js)",
+    description: "A 3D Rubik's cube you can turn face-by-face with the mouse or keyboard, scramble, and solve — built on a real face-turn engine that re-parents and bakes cubie transforms so nothing drifts.",
+    details: [
+      "27-cubie model; face turns pivot the nine cubies of a layer, animate, then bake the transform back to the grid.",
+      "Queued moves, scramble + playback solve, mouse-orbit and keyboard controls.",
+      "Rendered with Three.js; move engine hand-written."
+    ],
+    techStack: ["Three.js", "JavaScript", "3D / WebGL"],
+    liveUrl: "https://white-venom.github.io/rubiks-cube/",
+    githubUrl: "https://github.com/white-venom/rubiks-cube",
+    category: "personal"
+  },
+  {
+    id: "sorting-viz",
+    title: "Sorting Visualizer",
+    subtitle: "Six algorithms, comparison/swap counters",
+    description: "Quick, merge, heap, bubble, insertion and selection sort racing on the same bars, with a running count of comparisons and swaps — the honest way to feel O(n log n) vs O(n²).",
+    details: [
+      "Each algorithm is an async routine over a shared array with a cancellable run loop.",
+      "Comparison/swap counters make the complexity difference tangible.",
+      "All six checked against Array.sort on random inputs; plain canvas, no libraries."
+    ],
+    techStack: ["JavaScript", "Canvas", "Algorithms"],
+    liveUrl: "https://white-venom.github.io/sorting-visualizer/",
+    githubUrl: "https://github.com/white-venom/sorting-visualizer",
+    category: "personal"
+  },
+  {
+    id: "mini-sheet",
+    title: "Mini Spreadsheet",
+    subtitle: "A real formula engine in the browser",
+    description: "A small spreadsheet that understands formulas — cell references, ranges, arithmetic and functions — and recomputes every dependent cell in the correct order when you edit, with circular references caught instead of hanging.",
+    details: [
+      "Recursive-descent formula parser → AST; dependencies extracted and topologically sorted (Kahn's) before evaluation.",
+      "Cycle detection (#CYCLE!), #DIV/0!, error propagation; DOM-free engine that's unit-tested in node.",
+      "SUM/AVERAGE/MIN/MAX/COUNT, ranges, inline editing, keyboard nav, localStorage."
+    ],
+    techStack: ["JavaScript", "Parser / AST", "Topological Sort"],
+    liveUrl: "https://white-venom.github.io/mini-spreadsheet/",
+    githubUrl: "https://github.com/white-venom/mini-spreadsheet",
+    category: "personal"
   }
 ];
 

@@ -16,7 +16,7 @@ export default function DevMode() {
   const [menuOpen, setMenuOpen] = useState(false);
   const heroRef = useRef<HTMLDivElement | null>(null);
 
-  const devProjects = projects.filter((p) => p.category !== 'security-iot').slice(0, 6);
+  const devProjects = projects.filter((p) => p.category !== 'security-iot');
 
   // Spotlight reveal follows the cursor over the hero.
   useEffect(() => {
