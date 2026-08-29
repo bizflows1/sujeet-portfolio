@@ -28,18 +28,12 @@ const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRi
 export default function HackMode() {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [booted, setBooted] = useState(reduced);
-  const [query, setQuery] = useState('');
   const [egg, setEgg] = useState(false);
 
   const cyber = useMemo(
     () => projects.filter((p) => p.category === 'security-iot' || p.id === 'einsteinsys'),
     []
   );
-  const shown = cyber.filter((p) => {
-    if (!query.trim()) return true;
-    const q = query.toLowerCase();
-    return p.title.toLowerCase().includes(q) || p.techStack.join(' ').toLowerCase().includes(q);
-  });
   const cyberSkills = skillCategories.find((c) => c.title === 'Cybersecurity');
 
   // Boot transition auto-dismiss + skip.
@@ -133,21 +127,17 @@ export default function HackMode() {
           </div>
         </header>
 
+        {/* Terminal (above the ops grid) */}
+        <section id="terminal" className="sec">
+          <div className="sec__head"><span>&gt; TERMINAL</span><span className="cmd">/bin/breaker-shell</span></div>
+          <HackTerminal />
+        </section>
+
         {/* Ops / projects */}
         <section id="ops" className="sec">
-          <div className="sec__head"><span>&gt; SECURITY_OPS</span><span className="cmd">nmap -sV ./ops [{shown.length}]</span></div>
+          <div className="sec__head"><span>&gt; SECURITY_OPS</span><span className="cmd">nmap -sV ./ops [{cyber.length}]</span></div>
           <div className="cardgrid">
-            {/* Input filter card */}
-            <div className="hack-card hack-card--input">
-              <div className="k">&gt; FILTER.exe</div>
-              <div className="hack-card__desc">Search the ops by name or tool.</div>
-              <div className="hack-card__field">
-                <span>&gt;</span>
-                <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. nmap, kotlin, gemini…" aria-label="Filter projects" />
-              </div>
-            </div>
-
-            {shown.map((p: Project, i) => (
+            {cyber.map((p: Project, i) => (
               <a
                 key={p.id}
                 className="hack-card"
@@ -175,12 +165,6 @@ export default function HackMode() {
             </div>
           </section>
         )}
-
-        {/* Terminal */}
-        <section id="terminal" className="sec">
-          <div className="sec__head"><span>&gt; TERMINAL</span><span className="cmd">/bin/breaker-shell</span></div>
-          <HackTerminal />
-        </section>
 
         {/* Disclosures */}
         <section id="disclosures" className="sec">
