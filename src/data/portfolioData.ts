@@ -52,13 +52,13 @@ export interface SkillCategory {
 
 export const profileInfo = {
   name: "Sujeet Kansal",
-  title: "Software Engineer & Cybersecurity Professional | Founder, BizFlows",
+  title: "Full-Stack Engineer & Certified Ethical Hacker",
   shortIntro: "B.Tech Computer Science student specializing in Cybersecurity & AI, building production-grade SaaS systems, secure firewall solutions, and web architectures.",
   email: "kansalsujeetdps@gmail.com",
   phone: "+91 9917128864",
   github: "https://github.com/white-venom",
   linkedin: "https://linkedin.com/in/kansalsujeet5310",
-  mainSite: "https://bizflows.in",
+
   resumeUrl: "/Sujeet_Kansal_Resume.pdf",
   cehBadgeUrl: "/ceh_badge.png",
   hobbies: [
@@ -134,15 +134,14 @@ export const experiences: Experience[] = [
     ]
   },
   {
-    role: "Founder & Full-Stack Developer",
-    company: "BizFlows Studio",
-    companyUrl: "https://bizflows.in",
+    role: "Freelance Full-Stack Developer",
+    company: "Independent",
     location: "Remote",
     period: "Dec 2025 – Present",
     highlights: [
-      "Founded a freelance web development venture; acquired and delivered 2 paid client projects using AI-assisted workflows.",
-      "Engineered bespoke solutions for clients using modern tech stacks (React, Vite, Node, Tailwind).",
-      "Accelerated development workflows to deliver complex features ahead of schedule."
+      "Delivering production websites and portals for paying clients across chartered accountancy, legal, government supply, automotive and D2C food.",
+      "Six client sites live and in use: caakanksha.com, taxamc.com, revvmotiv.com, gayatrienterprises.in, thehealthmantra.com and inkandcottonclub.com.",
+      "Owning each engagement end to end — scoping, build, deployment, SEO and post-launch maintenance — including a Laravel admin so clients manage their own content."
     ]
   },
   {
@@ -313,6 +312,62 @@ export const certifications: Certification[] = [
 
 export const projects: Project[] = [
   {
+    id: "taxamc",
+    title: "TaxAMC",
+    subtitle: "Online CA Practice — GST, ITR & Audit Portal",
+    description: "A client-acquisition site for a chartered accountancy practice covering GST filing, income-tax returns and audit services, with an AI-assisted content layer for service explanations and enquiry handling.",
+    details: [
+      "Built the service architecture around the practice's actual filing workflows rather than a generic brochure layout.",
+      "Wired a Gemini-backed content layer through a small Express service so copy and enquiry replies stay editable without redeploying.",
+      "Shipped and maintained live at taxamc.com."
+    ],
+    techStack: ["React", "React Router", "Express", "Gemini API", "Tailwind CSS", "Vite"],
+    liveUrl: "https://taxamc.com",
+    category: "client"
+  },
+  {
+    id: "revvmotiv",
+    title: "RevvMotiv",
+    subtitle: "Automotive Styling Storefront with Laravel Admin",
+    description: "A custom car-styling and aero-parts brand site — a Next.js storefront backed by a Laravel admin where the client manages products, media and content themselves, with Lighthouse and SEO work carried through to launch.",
+    details: [
+      "Split the build into a Next.js storefront and a Laravel admin, so the client edits catalogue and copy without touching code.",
+      "Added chart-backed admin reporting and HEIC image handling, because the client's product photos came straight off an iPhone.",
+      "Audited and tuned the result against Lighthouse, and documented the SEO work as a delivered report."
+    ],
+    techStack: ["Next.js", "React", "Laravel", "PHP", "Chart.js"],
+    liveUrl: "https://revvmotiv.com",
+    category: "client"
+  },
+  {
+    id: "gayatri",
+    title: "Gayatri Enterprises",
+    subtitle: "Government IT Supplier — Corporate Site & Backend",
+    description: "A corporate site for a government IT hardware supplier, built as an animated React front end against its own backend service, with the product and tender-facing content structured for procurement buyers.",
+    details: [
+      "Structured the catalogue and credentials around what a government procurement buyer needs to verify before shortlisting.",
+      "Used GSAP and Lenis for scroll-driven motion, keeping the corporate tone rather than over-animating it.",
+      "Separated the web front end from its backend service so content updates do not require a front-end deploy."
+    ],
+    techStack: ["React", "React Router", "GSAP", "Lenis", "Tailwind CSS", "Vite"],
+    liveUrl: "https://gayatrienterprises.in",
+    category: "client"
+  },
+  {
+    id: "healthmantra",
+    title: "The Health Mantra",
+    subtitle: "D2C Salad Subscription Brand Site",
+    description: "A premium subscription site for a salad delivery brand — a scroll-led React front end over a separate backend, built to carry the product story and convert to a recurring plan rather than a one-off order.",
+    details: [
+      "Led the page with a scroll-driven product narrative, since the brand sells a habit rather than a single item.",
+      "Used GSAP and Lenis for the motion layer and Sonner for order feedback, keeping interaction legible on mobile.",
+      "Deployed front end and backend separately, with the build handed over as a versioned deploy bundle."
+    ],
+    techStack: ["React", "GSAP", "Lenis", "Sonner", "Vite"],
+    liveUrl: "https://thehealthmantra.com",
+    category: "client"
+  },
+  {
     id: "certvault",
     title: "CertVault",
     subtitle: "Secure Certificate Repository (Hackaccino Hackathon - Top Team)",
@@ -373,7 +428,6 @@ export const projects: Project[] = [
       "Set up seamless Razorpay payments for automated deposit and invoice collection."
     ],
     techStack: ["React", "Vite", "Razorpay API", "Google Calendar API", "Tailwind CSS"],
-    liveUrl: "https://xcplllp.com",
     category: "client",
     reviews: [
       {
@@ -471,13 +525,14 @@ export const projects: Project[] = [
       "Kept the dependency footprint minimal to maintain smooth scroll performance on mobile."
     ],
     techStack: ["React", "Vite", "Scroll-Driven Animation", "Tailwind CSS"],
+    liveUrl: "https://inkandcottonclub.com",
     category: "client"
   },
   {
     id: "einsteinsys",
     title: "EINSTEIN.sys",
     subtitle: "Red-Team Security AI Console",
-    description: "An AI-powered security analysis console that pairs local LLMs with Gemini for live reconnaissance and exploitation research — the same flagship engine referenced as BizFlows' advanced backend tooling.",
+    description: "An AI-powered security analysis console that pairs local LLMs with Gemini for live reconnaissance and exploitation research.",
     details: [
       "Built multi-session chat with switchable local Ollama models and a Gemini fallback, plus AI-assisted prompt enhancement.",
       "Added RAG over a codebase with a local ChromaDB vector store and hybrid Ollama/Gemini embeddings, streamed over SSE.",

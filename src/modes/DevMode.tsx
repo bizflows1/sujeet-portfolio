@@ -98,7 +98,6 @@ export default function DevMode() {
           <div className="menu__socials">
             <a href={profileInfo.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={profileInfo.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href={profileInfo.mainSite} target="_blank" rel="noopener noreferrer">BizFlows</a>
           </div>
         </div>
       </div>

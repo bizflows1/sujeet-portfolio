@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { profileInfo, projects, Project } from '../data/portfolioData';
+import { profileInfo, projects, Project, experiences, certifications, education, achievements } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
 import UfoShooter from './games/UfoShooter';
 import BothBoot from './BothBoot';
@@ -86,6 +86,8 @@ export default function BothMode() {
         <div className="bnav__links">
           <a href="#work">Work</a>
           <Link to="/dev">Builder</Link>
+          <a href="#experience">Experience</a>
+          <a href="#credentials">Credentials</a>
           <Link to="/hack">Breaker</Link>
         </div>
         <a href={`mailto:${profileInfo.email}`} className="bnav__cta">Get in touch</a>
@@ -113,6 +115,39 @@ export default function BothMode() {
         <div className={`bhero__hint ${hintSeen ? 'is-gone' : ''}`} aria-hidden="true">move your mouse horizontally ⟷</div>
       </section>
 
+      <section id="experience" className="bwork">
+        <div className="wrap">
+          <div className="bwork__head">
+            <h2>Experience</h2>
+            <span>{experiences.length} roles · internships &amp; client engagements</span>
+          </div>
+          <div className="bexp">
+            {experiences.map((e) => (
+              <article key={e.company + e.period} className="bexp__row">
+                <div className="bexp__when">{e.period}</div>
+                <div className="bexp__what">
+                  <h3>{e.role}</h3>
+                  <div className="bexp__co">
+                    {e.companyUrl
+                      ? <a href={e.companyUrl} target="_blank" rel="noopener noreferrer">{e.company}</a>
+                      : e.company}
+                    <span className="bexp__loc">{e.location}</span>
+                  </div>
+                  <ul>
+                    {e.highlights.map((h) => <li key={h}>{h}</li>)}
+                  </ul>
+                  {e.certificateUrl && (
+                    <a className="bexp__cert" href={e.certificateUrl} target="_blank" rel="noopener noreferrer">
+                      Certificate ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="work" className="bwork">
         <div className="wrap">
           <div className="bwork__head">
@@ -134,6 +169,73 @@ export default function BothMode() {
         </div>
       </section>
 
+      <section id="credentials" className="bwork">
+        <div className="wrap">
+          <div className="bwork__head">
+            <h2>Credentials</h2>
+            <span>{certifications.length} certifications · CEH · Cisco · NPTEL · IBM</span>
+          </div>
+          <div className="bcert">
+            {certifications.map((c) => {
+              const href = c.certificateUrl || c.badgeUrl;
+              const Tag = href ? 'a' : 'div';
+              return (
+                <Tag
+                  key={c.title + c.period}
+                  className="bcert__row"
+                  {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <span className="bcert__title">{c.title}</span>
+                  <span className="bcert__meta">
+                    {c.issuer} · {c.period}
+                    {c.score && <> · <b>{c.score}</b></>}
+                  </span>
+                  {c.credentialId && <span className="bcert__id">{c.credentialId}</span>}
+                  {href && <span className="bcert__go">↗</span>}
+                </Tag>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="education" className="bwork">
+        <div className="wrap">
+          <div className="bwork__head">
+            <h2>Education</h2>
+            <span>{education.college.specialization} specialisation</span>
+          </div>
+          <div className="bedu">
+            <div className="bedu__main">
+              <h3>{education.college.degree}</h3>
+              <div className="bedu__inst">{education.college.institution} · {education.college.location}</div>
+              <div className="bedu__facts">
+                <span><b>{education.college.period}</b> </span>
+                <span>CGPA <b>{education.college.cgpa}</b></span>
+                <span>{education.college.status}</span>
+              </div>
+              <div className="bedu__schools">
+                {education.schools.map((s) => (
+                  <div key={s.name} className="bedu__school">
+                    <span>{s.name}</span>
+                    <span>{s.location}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="bedu__side">
+              <h4>Achievements</h4>
+              {achievements.map((a) => (
+                <div key={a.title} className="bedu__ach">
+                  <strong>{a.title}</strong>
+                  <p>{a.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="bwork" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="bwork__head"><h2>Break time</h2><span>defend the grid — move the mouse, click to shoot</span></div>
@@ -149,7 +251,6 @@ export default function BothMode() {
               <a href={`mailto:${profileInfo.email}`}>{profileInfo.email}</a>
               <a href={profileInfo.github} target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href={profileInfo.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href={profileInfo.mainSite} target="_blank" rel="noopener noreferrer">BizFlows</a>
             </div>
             <span style={{ color: 'var(--dim)', fontSize: 13 }}>© {new Date().getFullYear()} Sujeet Kansal</span>
           </div>

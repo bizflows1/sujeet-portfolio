@@ -88,7 +88,7 @@ export default function Gate() {
           <a href={`mailto:${profileInfo.email}`}>e-mail me</a>&nbsp; |&nbsp;
           <a href="/all">guestbook</a>&nbsp; |&nbsp;
           <a href={profileInfo.github} target="_blank" rel="noopener noreferrer">my links</a>&nbsp; |&nbsp;
-          <a className="visited" href={profileInfo.mainSite} target="_blank" rel="noopener noreferrer">webring</a>
+          <a className="visited" href={profileInfo.linkedin} target="_blank" rel="noopener noreferrer">webring</a>
         </div>
         <div className="gate__uc">*** UNDER CONSTRUCTION ***</div>
       </div>
