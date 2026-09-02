@@ -211,7 +211,7 @@ export default function BothMode() {
               <div className="bedu__inst">{education.college.institution} · {education.college.location}</div>
               <div className="bedu__facts">
                 <span><b>{education.college.period}</b> </span>
-                <span>CGPA <b>{education.college.cgpa}</b></span>
+                <span>SGPA <b>{education.college.sgpa}</b></span>
                 <span>{education.college.status}</span>
               </div>
               <div className="bedu__schools">

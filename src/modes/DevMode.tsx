@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { profileInfo, projects, Project } from '../data/portfolioData';
+import { profileInfo, projects, Project, experiences, education, achievements, engineeringCertifications } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
 import CarRace from './games/CarRace';
 import DevBoot from './DevBoot';
@@ -90,6 +90,7 @@ export default function DevMode() {
       <div className={`menu ${menuOpen ? 'open' : ''}`}>
         <nav>
           <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+          <a href="#track" onClick={() => setMenuOpen(false)}>Track record</a>
           <Link to="/hack" onClick={() => setMenuOpen(false)}>Breaker mode</Link>
           <Link to="/all" onClick={() => setMenuOpen(false)}>Full profile</Link>
         </nav>
@@ -153,6 +154,73 @@ export default function DevMode() {
             ))}
           </div>
         </div>
+        <div id="track" className="devwork__inner" style={{ marginTop: 48 }}>
+          <div className="devwork__head">
+            <h2>Track record</h2>
+            <span>{experiences.length} roles · shipping since Dec 2025</span>
+          </div>
+          <div className="devexp">
+            {experiences.map((e) => (
+              <article key={e.company + e.period} className="dev-exp">
+                <div className="dev-exp__top">
+                  <span className="dev-exp__role">{e.role}</span>
+                  <span className="dev-exp__when">{e.period}</span>
+                </div>
+                <div className="dev-exp__co">
+                  {e.companyUrl
+                    ? <a href={e.companyUrl} target="_blank" rel="noopener noreferrer">{e.company}</a>
+                    : e.company}
+                  <span>· {e.location}</span>
+                </div>
+                <ul>
+                  {e.highlights.map((h) => <li key={h}>{h}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="devwork__inner" style={{ marginTop: 48 }}>
+          <div className="devwork__head">
+            <h2>Foundations</h2>
+            <span>degree · {engineeringCertifications.length} engineering certifications</span>
+          </div>
+          <div className="devfound">
+            <article className="dev-edu">
+              <span className="dev-card__cat">Education</span>
+              <h3>{education.college.degree}</h3>
+              <p className="dev-edu__inst">{education.college.institution} · {education.college.location}</p>
+              <p className="dev-edu__facts">
+                {education.college.period} &nbsp;·&nbsp; SGPA <b>{education.college.sgpa}</b> &nbsp;·&nbsp; {education.college.specialization}
+              </p>
+              <div className="dev-edu__ach">
+                {achievements.map((a) => (
+                  <div key={a.title}>
+                    <strong>{a.title}</strong>
+                    <span>{a.detail}</span>
+                  </div>
+                ))}
+              </div>
+            </article>
+            <div className="dev-certs">
+              <span className="dev-card__cat">Certifications</span>
+              <ul>
+                {engineeringCertifications.map((c) => {
+                  const href = c.certificateUrl || c.badgeUrl;
+                  return (
+                    <li key={c.title + c.period}>
+                      {href
+                        ? <a href={href} target="_blank" rel="noopener noreferrer">{c.title} <i>↗</i></a>
+                        : <span>{c.title}</span>}
+                      <em>{c.issuer} · {c.period}{c.score ? ` · ${c.score}` : ''}</em>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </div>
+
         <div className="devwork__inner" style={{ marginTop: 48 }}>
           <div className="devwork__head"><h2>Coffee break</h2><span>take the wheel — ← → or tap sides to dodge</span></div>
           <div style={{ maxWidth: 320, margin: '0 auto', color: '#111' }}><CarRace /></div>

@@ -170,3 +170,43 @@
   .m-dev .devhero__content { padding-bottom: clamp(120px, 20vh, 180px); }
   .m-dev .menu nav a { font-size: 30px; }
 }
+
+/* ---------------------------------------------------------------
+   Track record / Foundations
+   Builder shows the engineering half of the record — the security
+   certifications live in breaker mode, the full list in merged.
+   --------------------------------------------------------------- */
+.m-dev .devexp { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .m-dev .devexp { grid-template-columns: 1fr 1fr; } }
+.dev-exp { background: #fff; border: 1px solid #e6e0d2; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 9px; }
+.dev-exp__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dev-exp__role { font-size: 1.22rem; font-weight: 700; letter-spacing: -.02em; }
+.dev-exp__when { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.dev-exp__co { font-size: .95rem; display: flex; gap: 7px; flex-wrap: wrap; color: #333; }
+.dev-exp__co a { border-bottom: 1px solid #bbb; }
+.dev-exp__co a:hover { border-color: #111; }
+.dev-exp__co span { color: var(--dim); }
+.dev-exp ul { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+.dev-exp li { position: relative; padding-left: 16px; font-size: .92rem; line-height: 1.5; color: #555; }
+.dev-exp li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 1px; background: #bdb8ab; }
+
+.m-dev .devfound { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+@media (min-width: 900px) { .m-dev .devfound { grid-template-columns: 1.05fr 1fr; } }
+.dev-edu { background: #fff; border: 1px solid #e6e0d2; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+.dev-edu h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.dev-edu__inst { font-size: .95rem; color: #333; }
+.dev-edu__facts { font-size: .9rem; color: var(--dim); }
+.dev-edu__facts b { color: #111; }
+.dev-edu__ach { margin-top: 12px; padding-top: 16px; border-top: 1px solid #efe9db; display: flex; flex-direction: column; gap: 12px; }
+.dev-edu__ach > div { border-left: 2px solid var(--accent); padding-left: 12px; }
+.dev-edu__ach strong { display: block; font-size: .98rem; font-weight: 700; }
+.dev-edu__ach span { display: block; margin-top: 3px; font-size: .88rem; line-height: 1.5; color: #555; }
+
+.dev-certs { background: #fff; border: 1px solid #e6e0d2; border-radius: 18px; padding: 26px; }
+.dev-certs ul { list-style: none; margin-top: 12px; }
+.dev-certs li { padding: 11px 0; border-bottom: 1px solid #f0ebdd; }
+.dev-certs li:last-child { border-bottom: none; }
+.dev-certs li a, .dev-certs li > span { display: block; font-size: .96rem; font-weight: 600; color: #111; }
+.dev-certs li a i { font-style: normal; color: var(--dim); font-size: .85em; }
+.dev-certs li a:hover { color: #0088c9; }
+.dev-certs li em { display: block; margin-top: 2px; font-style: normal; font-size: .82rem; color: var(--dim); }

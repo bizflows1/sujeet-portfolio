@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { profileInfo, projects, skillCategories, Project } from '../data/portfolioData';
+import { profileInfo, projects, skillCategories, Project, securityExperiences, securityCertifications } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
 import Emberwing from './games/Emberwing';
 import OutbackRun from './games/OutbackRun';
@@ -107,6 +107,7 @@ export default function HackMode() {
           </div>
           <div className="navlinks">
             <a href="#ops">[ PAYLOADS ]</a>
+            <a href="#clearance">[ CLEARANCE ]</a>
             <a href="#disclosures">[ DISCLOSURES ]</a>
             <a href="#terminal">[ SHELL ]</a>
             <Link to="/all">[ FULL_PROFILE ]</Link>
@@ -165,6 +166,56 @@ export default function HackMode() {
             </div>
           </section>
         )}
+
+        {/* Service record — only the roles where the security work is the point */}
+        <section id="service" className="sec">
+          <div className="sec__head"><span>&gt; SERVICE_RECORD</span><span className="cmd">cat ./ops/history</span></div>
+          <div className="svc">
+            {securityExperiences.map((e) => (
+              <article key={e.company + e.period} className="svc__row">
+                <div className="svc__hd">
+                  <span className="svc__role">{e.role}</span>
+                  <span className="svc__when">{e.period}</span>
+                </div>
+                <div className="svc__co">
+                  {e.companyUrl
+                    ? <a href={e.companyUrl} target="_blank" rel="noopener noreferrer">{e.company}</a>
+                    : e.company}
+                  <span> // {e.location}</span>
+                </div>
+                <ul>
+                  {e.highlights.map((h) => <li key={h}>{h}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Clearance — the security certifications only */}
+        <section id="clearance" className="sec">
+          <div className="sec__head"><span>&gt; CLEARANCE</span><span className="cmd">ls -l ./certs/security</span></div>
+          <div className="clr">
+            {securityCertifications.map((c) => {
+              const href = c.certificateUrl || c.badgeUrl;
+              const Tag = href ? 'a' : 'div';
+              return (
+                <Tag
+                  key={c.title + c.period}
+                  className="clr__row"
+                  {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <span className="clr__tick">[✓]</span>
+                  <span className="clr__body">
+                    <span className="clr__title">{c.title}</span>
+                    <span className="clr__meta">{c.issuer} &middot; {c.period}</span>
+                    {c.credentialId && <span className="clr__id">ID {c.credentialId}</span>}
+                  </span>
+                  {href && <span className="clr__go">↗</span>}
+                </Tag>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Disclosures */}
         <section id="disclosures" className="sec">

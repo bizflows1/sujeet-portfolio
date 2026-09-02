@@ -78,8 +78,8 @@ export const education = {
     institution: "Bennett University (The Times Group)",
     location: "Greater Noida, India",
     period: "2023 – 2027",
-    cgpa: "7.54",
-    status: "Current Year - 3rd Year (2025-2026)"
+    sgpa: "9.16",
+    status: "Current Year - 4th Year, 7th Semester"
   },
   schools: [
     { name: "Lal Bahadur Shastri Senior Secondary School", location: "Kota" },
@@ -1141,3 +1141,23 @@ export const skillCategories: SkillCategory[] = [
     accentColor: "border-purple-500/30 text-purple-400 text-shadow-purple"
   }
 ];
+
+/* ---------------------------------------------------------------
+   Per-mode slices. Builder and Breaker are curated views, not the
+   whole record — the merged mode is the one that shows everything.
+   --------------------------------------------------------------- */
+const SECURITY_TRACK = /CEH|Ethical Hacking|Bug Bounty|Cisco|Cybersecurity|Network Defense|Packet Tracer/i;
+const SOFT_SKILL = /Communication|Public Speaking|Design Thinking/i;
+
+export const securityCertifications = certifications.filter(
+  (c) => SECURITY_TRACK.test(c.title) || SECURITY_TRACK.test(c.issuer)
+);
+
+export const engineeringCertifications = certifications.filter(
+  (c) => !SECURITY_TRACK.test(c.title) && !SECURITY_TRACK.test(c.issuer) && !SOFT_SKILL.test(c.title)
+);
+
+// Roles where the security work is the point, for the breaker view.
+export const securityExperiences = experiences.filter(
+  (e) => /Cyber|Security/i.test(e.role) || e.highlights.some((h) => /OWASP|vulnerabilit|security/i.test(h))
+);
