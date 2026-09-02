@@ -11,7 +11,8 @@
 
 /* Nav */
 .m-both .bnav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px,4vw,40px); }
-.m-both .bnav__logo { font-family: var(--f-head); font-weight: 800; letter-spacing: -.02em; font-size: 22px; }
+.m-both .bnav__logo { display: inline-flex; align-items: center; gap: 9px; font-family: var(--f-head); font-weight: 800; letter-spacing: -.02em; font-size: 22px; }
+.m-both .bnav__mark { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
 .m-both .bnav__links { display: none; gap: 26px; font-size: 18px; }
 .m-both .bnav__links a:hover { opacity: .6; }
 @media (min-width:768px){ .m-both .bnav__links { display: flex; } }
@@ -63,13 +64,121 @@
 @media (max-width: 760px) { .m-both .bhero__video { opacity: .45; object-position: 70% center; } }
 
 /* Entrance — two panels split apart on load */
+/* ---------------------------------------------------------------
+   Preloader, two stages:
+   1. .both-boot  — a VS Code window writing the merged build
+      (breaker mode owns the terminal, so this is the other half of the desk)
+   2. .both-enter — the black panels split apart to hand over the page
+   Same near-black ground, so stage 1 becomes stage 2 without a seam.
+   --------------------------------------------------------------- */
+.m-both .both-boot {
+  position: fixed; inset: 0; z-index: 110; background: #0b0b0b;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(14px, 4vw, 48px); cursor: pointer;
+  transition: opacity .28s ease;
+}
+.m-both .both-boot.done { opacity: 0; pointer-events: none; }
+
+.m-both .vsc {
+  width: 100%; max-width: 900px; height: clamp(330px, 64vh, 520px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #1e1e1e; border-radius: 8px; border: 1px solid #3c3c3c;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.9);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* title bar */
+.m-both .vsc__title {
+  display: flex; align-items: center; gap: 14px; flex: none;
+  height: 34px; padding: 0 12px; background: #3c3c3c; color: #cccccc;
+  font-family: var(--f-body); font-size: 12px; letter-spacing: .01em;
+}
+.m-both .vsc__dots { display: flex; gap: 7px; }
+.m-both .vsc__dots i { width: 11px; height: 11px; border-radius: 50%; background: #febc2e; }
+.m-both .vsc__dots i:first-child { background: #ff5f57; }
+.m-both .vsc__dots i:last-child { background: #28c840; }
+
+.m-both .vsc__body { flex: 1; display: flex; min-height: 0; }
+
+/* activity bar */
+.m-both .vsc__activity {
+  flex: none; width: 46px; background: #333333;
+  display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 12px 0;
+}
+.m-both .vsc__activity svg { width: 21px; height: 21px; fill: none; stroke: #858585; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.m-both .vsc__activity svg.on { stroke: #ffffff; }
+
+/* explorer */
+.m-both .vsc__side { flex: none; width: 176px; background: #252526; padding: 10px 0; overflow: hidden; }
+.m-both .vsc__sidehead { font-family: var(--f-body); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #bbbbbb; padding: 0 14px 10px; }
+.m-both .vsc__tree { font-size: 12.5px; line-height: 1.9; color: #cccccc; }
+.m-both .vsc__folder, .m-both .vsc__file { padding: 0 14px; white-space: nowrap; }
+.m-both .vsc__folder { color: #cccccc; }
+.m-both .vsc__file { color: #9d9d9d; }
+.m-both .vsc__file.on { color: #ffffff; background: #37373d; }
+.m-both .vsc__indent { padding-left: 26px; }
+.m-both .vsc__indent2 { padding-left: 38px; }
+
+/* editor */
+.m-both .vsc__main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #1e1e1e; }
+.m-both .vsc__tabs { display: flex; flex: none; background: #252526; }
+.m-both .vsc__tab {
+  font-family: var(--f-body); font-size: 12.5px; color: #8a8a8a;
+  padding: 9px 16px; border-right: 1px solid #1e1e1e; white-space: nowrap;
+}
+.m-both .vsc__tab.on { color: #ffffff; background: #1e1e1e; box-shadow: inset 0 2px 0 0 #007acc; }
+.m-both .vsc__progress { flex: none; height: 2px; background: #1e1e1e; }
+.m-both .vsc__progress i { display: block; height: 100%; width: 0; background: #007acc; transition: width .35s cubic-bezier(.16,1,.3,1); }
+
+.m-both .vsc__code { flex: 1; padding: 14px 0; font-size: clamp(11.5px, 2.4vw, 14px); line-height: 1.65; overflow: hidden; }
+.m-both .vsc__line { display: flex; gap: 14px; padding: 0 14px; animation: vscLine .18s ease both; }
+@keyframes vscLine { from { opacity: 0; } }
+.m-both .vsc__ln { flex: none; width: 1.6em; text-align: right; color: #6e7681; }
+.m-both .vsc__line.now .vsc__ln { color: #cccccc; }
+.m-both .vsc__src { min-width: 0; white-space: pre-wrap; }
+.m-both .vsc__caret { display: inline-block; width: 1px; height: 1.05em; background: #aeafad; vertical-align: text-bottom; margin-left: 1px; animation: vscBlink 1s step-end infinite; }
+@keyframes vscBlink { 50% { opacity: 0; } }
+.m-both .vsc__hint { margin-left: 1.6em; color: #6a9955; font-style: italic; }
+
+/* Dark+ token colours */
+.m-both .t-c { color: #6a9955; }
+.m-both .t-k { color: #569cd6; }
+.m-both .t-f { color: #dcdcaa; }
+.m-both .t-s { color: #ce9178; }
+.m-both .t-v { color: #9cdcfe; }
+.m-both .t-p { color: #d4d4d4; }
+
+/* status bar */
+.m-both .vsc__status {
+  flex: none; display: flex; align-items: center; gap: 16px;
+  height: 24px; padding: 0 12px; background: #007acc; color: #ffffff;
+  font-family: var(--f-body); font-size: 11.5px; white-space: nowrap; overflow: hidden;
+}
+.m-both .vsc__task { opacity: .95; }
+.m-both .vsc__right:nth-of-type(1) { margin-left: auto; }
+.m-both .vsc__right { opacity: .9; }
+
+.m-both .both-boot__skip {
+  position: absolute; bottom: clamp(16px, 3vw, 28px); left: 50%; transform: translateX(-50%);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #55534c;
+}
+
+@media (max-width: 700px) {
+  .m-both .vsc__activity, .m-both .vsc__side { display: none; }
+  .m-both .vsc__tab:nth-child(n+3) { display: none; }
+  .m-both .vsc__status span:nth-last-child(-n+2) { display: none; }
+}
+
+/* Panels split apart once the merged build is online (.go) */
 .m-both .both-enter { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
 .m-both .both-enter span { position: absolute; left: 0; right: 0; height: 50.2%; background: #111; }
-.m-both .both-enter span:first-child { top: 0; transform-origin: top; animation: bothTop .85s cubic-bezier(.85,0,.15,1) forwards; }
-.m-both .both-enter span:last-child { bottom: 0; animation: bothBot .85s cubic-bezier(.85,0,.15,1) forwards; }
+.m-both .both-enter span:first-child { top: 0; transform-origin: top; }
+.m-both .both-enter span:last-child { bottom: 0; }
+.m-both .both-enter.go span:first-child { animation: bothTop .85s cubic-bezier(.85,0,.15,1) .1s forwards; }
+.m-both .both-enter.go span:last-child { animation: bothBot .85s cubic-bezier(.85,0,.15,1) .1s forwards; }
 @keyframes bothTop { to { transform: translateY(-101%); } }
 @keyframes bothBot { to { transform: translateY(101%); } }
-@media (prefers-reduced-motion: reduce) { .m-both .both-enter { display: none; } }
+@media (prefers-reduced-motion: reduce) { .m-both .both-enter, .m-both .both-boot { display: none; } }
 
 /* ---- Mobile ---- */
 @media (max-width: 620px) {

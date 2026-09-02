@@ -20,6 +20,12 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
 }
 
+/* Hide the browser's page scrollbar (the page still scrolls).
+   Scoped to the root scroller only — these props don't inherit, so inner
+   scrollers like the hack-mode terminal keep their own scrollbars. */
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 

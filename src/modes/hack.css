@@ -30,6 +30,11 @@
 .hack-boot__line { white-space: pre-wrap; }
 .hack-boot__grant { font-family: 'Press Start 2P', monospace; font-size: clamp(14px, 3.4vw, 30px); color: var(--peach); margin-top: 18px; line-height: 1.6; }
 .hack-boot__grant .warn { color: #ff6b6b; display: block; margin-top: 12px; animation: hackGlitch .18s steps(2) 6; }
+.hack-boot__grant .warn__dot {
+  display: inline-block; box-sizing: border-box; width: .5em; height: .5em;
+  border: .11em solid currentColor; border-radius: 50%; margin-right: .55em;
+  position: relative; top: -.315em;   /* 0.565em ink centre − half the ring */
+}
 .hack-boot__skip { position: absolute; bottom: 24px; right: 28px; font-size: 16px; color: #6b6b74; letter-spacing: .1em; }
 @keyframes hackGlitch { 0%{transform:translate(0)} 25%{transform:translate(-2px,1px)} 50%{transform:translate(2px,-1px)} 75%{transform:translate(-1px,-1px)} 100%{transform:translate(0)} }
 
@@ -151,10 +156,22 @@
 .m-hack .term__bar .dot { width: 12px; height: 12px; border-radius: 50%; }
 .m-hack .dot.r { background: #ff6b6b; } .m-hack .dot.y { background: var(--peach); } .m-hack .dot.g { background: var(--mint); }
 .m-hack .term__title { color: var(--bg); font-family: 'Press Start 2P', monospace; font-size: 9px; margin-left: 8px; }
-.m-hack .term__body { padding: 14px; height: 320px; overflow-y: auto; font-size: 19px; line-height: 1.32; cursor: text; }
+.m-hack .term__body { padding: 14px; height: 320px; overflow-y: auto; overscroll-behavior: contain; font-size: 19px; line-height: 1.32; cursor: text; }
+/* Keep the terminal's own scrollbar visible (page scrollbar is hidden globally) */
+.m-hack .term__body { scrollbar-width: thin; scrollbar-color: #6f5f80 #12101a; }
+.m-hack .term__body::-webkit-scrollbar { width: 10px; }
+.m-hack .term__body::-webkit-scrollbar-track { background: #12101a; }
+.m-hack .term__body::-webkit-scrollbar-thumb { background: #6f5f80; border: 2px solid #12101a; }
+.m-hack .term__body::-webkit-scrollbar-thumb:hover { background: #a8e6cf; }
 .m-hack .term__prompt { color: #5bd6ff; }
 .m-hack .term__out { color: #9ff0c0; white-space: pre-wrap; }
 .m-hack .term__in { color: #efe6ff; }
+.m-hack .term__help { display: grid; grid-template-columns: 1fr; gap: 0 22px; margin: 2px 0 6px; }
+@media (min-width: 520px) { .m-hack .term__help { grid-template-columns: 1fr 1fr; } }
+.m-hack .term__helprow { display: flex; gap: 10px; align-items: baseline; }
+.m-hack .term__helprow i { font-style: normal; color: #ffd89b; flex: none; min-width: 9.5ch; }
+.m-hack .term__helprow span { color: #7fd9a6; opacity: .8; }
+
 .m-hack .term__line { display: flex; align-items: baseline; }
 .m-hack .term__line input { flex: 1; background: transparent; border: none; outline: none; color: #7CFC9A; font-family: 'VT323', monospace; font-size: 19px; caret-color: #7CFC9A; }
 

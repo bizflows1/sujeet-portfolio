@@ -6,13 +6,54 @@
 }
 .m-dev ::selection { background: var(--accent); color: #04222e; }
 
-/* Splash */
-.dev-splash { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; animation: devSplashHide .3s ease forwards; animation-delay: 1.25s; }
+/* ---------------------------------------------------------------
+   Preloader, two stages:
+   1. .dev-boot   — the build log (BUILDER's own language: a build running)
+   2. .dev-splash — accent curtain that snaps away once the build passes
+   The curtain holds still until DevBoot hands over (.go).
+   --------------------------------------------------------------- */
+.dev-boot {
+  position: fixed; inset: 0; z-index: 310; background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(20px, 6vw, 60px); cursor: pointer;
+  transition: opacity .3s ease;
+}
+.dev-boot.done { opacity: 0; pointer-events: none; }
+.dev-boot__card { width: 100%; max-width: 600px; font-family: 'IBM Plex Mono', monospace; }
+.dev-boot__cmd { font-size: clamp(15px, 3vw, 19px); font-weight: 500; color: #111; }
+.dev-boot__sig { color: var(--accent); margin-right: 6px; }
+.dev-boot__meta { font-size: clamp(11px, 2.4vw, 13px); color: var(--dim); margin: 8px 0 24px; }
+.dev-boot__rows { min-height: 186px; }
+.dev-boot__row {
+  display: flex; align-items: baseline; gap: 10px; padding: 5px 0;
+  font-size: clamp(11.5px, 2.6vw, 14px); color: #444;
+  animation: devBootRow .28s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes devBootRow { from { opacity: 0; transform: translateY(7px); } }
+.dev-boot__tick { color: var(--accent); font-weight: 500; }
+.dev-boot__task { white-space: nowrap; }
+.dev-boot__dots { flex: 1; min-width: 12px; border-bottom: 1px dotted #c9c3b4; transform: translateY(-4px); }
+.dev-boot__val { color: #111; white-space: nowrap; }
+.dev-boot__bar { height: 2px; background: #d8d2c3; margin-top: 26px; overflow: hidden; }
+.dev-boot__bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s linear; }
+.dev-boot__pass {
+  margin-top: 26px; font-family: 'Inter', system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(26px, 6vw, 50px); letter-spacing: -.04em; line-height: 1; color: #111;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.16,1,.3,1);
+}
+.dev-boot__pass.in { opacity: 1; transform: none; }
+.dev-boot__pass span { display: block; margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 13px; letter-spacing: .06em; color: var(--dim); }
+.dev-boot__skip { position: absolute; bottom: 22px; right: 26px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #b3ada0; }
+
+/* Splash = exit curtain, triggered by .go when the build passes */
+.dev-splash { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; }
+.dev-splash.go { animation: devSplashHide .3s ease 1s forwards; }
 .dev-splash__row { display: flex; width: 100%; height: 50%; }
 .dev-splash__box { width: 20%; height: 100%; background: var(--accent); }
-.dev-splash__row--t .dev-splash__box { animation: devSplashTop 1s cubic-bezier(.96,-.02,.38,1.01) forwards; }
-.dev-splash__row--b .dev-splash__box { animation: devSplashBot 1s cubic-bezier(.96,-.02,.38,1.01) forwards; }
-.dev-splash__box:nth-child(2){animation-delay:.05s}.dev-splash__box:nth-child(3){animation-delay:.1s}.dev-splash__box:nth-child(4){animation-delay:.15s}.dev-splash__box:nth-child(5){animation-delay:.2s}
+.dev-splash.go .dev-splash__row--t .dev-splash__box { animation: devSplashTop .9s cubic-bezier(.96,-.02,.38,1.01) .12s forwards; }
+.dev-splash.go .dev-splash__row--b .dev-splash__box { animation: devSplashBot .9s cubic-bezier(.96,-.02,.38,1.01) .12s forwards; }
+.dev-splash.go .dev-splash__box:nth-child(2){animation-delay:.17s}.dev-splash.go .dev-splash__box:nth-child(3){animation-delay:.22s}.dev-splash.go .dev-splash__box:nth-child(4){animation-delay:.27s}.dev-splash.go .dev-splash__box:nth-child(5){animation-delay:.32s}
 @keyframes devSplashTop{to{transform:translateY(-100%)}}
 @keyframes devSplashBot{to{transform:translateY(100%)}}
 @keyframes devSplashHide{to{opacity:0;visibility:hidden}}
@@ -42,11 +83,14 @@
 /* Hero */
 .m-dev .devhero { position: relative; width: 100%; min-height: 100vh; overflow: hidden; background: var(--bg); }
 .m-dev .devhero__big { position: absolute; bottom: -3vw; left: 0; right: 0; z-index: 2; text-align: center; pointer-events: none; }
-.m-dev .devhero__big h2 { font-weight: 800; color: var(--cream); line-height: .8; letter-spacing: -.04em; white-space: nowrap; font-size: clamp(120px, 26vw, 460px); transform: translateY(220px); animation: devBigUp 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: 1.4s; }
+.m-dev .devhero__big h2 { font-weight: 800; color: var(--cream); line-height: .8; letter-spacing: -.04em; white-space: nowrap; font-size: clamp(120px, 26vw, 460px); transform: translateY(220px); }
+/* hero entrance waits for the curtain — otherwise it burns off behind the preloader */
+.m-dev.is-ready .devhero__big h2 { animation: devBigUp 1s cubic-bezier(.16,1,.3,1) .4s forwards; }
 @keyframes devBigUp { to { transform: translateY(0); } }
 .m-dev .devhero__photo, .m-dev .devhero__reveal { position: absolute; top: 8vh; bottom: 0; left: 0; right: 0; background-size: cover; background-position: center top; background-repeat: no-repeat; }
 @media (min-width:768px){ .m-dev .devhero__photo, .m-dev .devhero__reveal { top: 0; } }
-.m-dev .devhero__photo { z-index: 5; opacity: 0; animation: devPhotoIn 1.2s cubic-bezier(.25,.46,.45,.94) forwards; animation-delay: 1s; }
+.m-dev .devhero__photo { z-index: 5; opacity: 0; }
+.m-dev.is-ready .devhero__photo { animation: devPhotoIn 1.2s cubic-bezier(.25,.46,.45,.94) forwards; }
 @keyframes devPhotoIn { from { opacity: 0; transform: scale(1.4); } to { opacity: 1; transform: none; } }
 /* reveal layer = the "fire" image, shown only under the cursor spotlight */
 .m-dev .devhero__reveal { z-index: 7; pointer-events: none;
@@ -54,9 +98,11 @@
   mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%); }
 .m-dev .devhero__content { position: relative; z-index: 8; max-width: 1500px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px clamp(18px,4vw,40px) clamp(150px, 24vh, 260px); pointer-events: none; }
 .m-dev .devhero__headline { font-size: clamp(22px, 4vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: #111; max-width: 480px; pointer-events: auto; }
-.m-dev .word { display: inline-block; margin-right: .3em; opacity: 0; animation: devWord .45s ease forwards; }
+.m-dev .word { display: inline-block; margin-right: .3em; opacity: 0; }
+.m-dev.is-ready .word { animation: devWord .45s ease forwards; }
 @keyframes devWord { from { opacity: 0; transform: translateY(10px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
-.m-dev .devhero__cta { margin-top: 28px; pointer-events: auto; opacity: 0; animation: devCta .7s cubic-bezier(.25,.46,.45,.94) forwards; animation-delay: 1.05s; }
+.m-dev .devhero__cta { margin-top: 28px; pointer-events: auto; opacity: 0; }
+.m-dev.is-ready .devhero__cta { animation: devCta .7s cubic-bezier(.25,.46,.45,.94) 1.05s forwards; }
 .dev-pill { display: inline-flex; align-items: center; gap: 12px; background: #fff; border-radius: 999px; padding: 8px; border: none; cursor: pointer; }
 .dev-pill span.t { color: #111; font-weight: 500; font-size: 17px; padding: 12px 26px; }
 .dev-pill span.c { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #04222e; font-size: 20px; transition: transform .35s; }
@@ -81,7 +127,8 @@
 .m-dev .devfoot { background: var(--cream); text-align: center; padding: 0 0 40px; color: var(--dim); font-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .dev-splash, .dev-splash__box, .m-dev .devhero__big h2, .m-dev .devhero__photo, .m-dev .word, .m-dev .devhero__cta { animation: none !important; opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  .dev-splash, .dev-boot { display: none !important; }
+  .dev-splash__box, .m-dev .devhero__big h2, .m-dev .devhero__photo, .m-dev .word, .m-dev .devhero__cta { animation: none !important; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 }
 
 /* ---- Mobile ---- */
