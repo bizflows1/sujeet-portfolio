@@ -50,12 +50,13 @@ export default function Gate() {
           <div className="gate__introtext">
             <p>
               Hi. My name is <b>Sujeet Kansal</b>. I am a B.Tech Computer Science student at
-              Bennett University (Cybersecurity specialisation). I know C++, Python, Java and
-              some other things. This page is about my projects and my resume.
+              Bennett University since <b>2023</b> (Cybersecurity specialisation). I know C++,
+              Python, Java and some other things. This page is about my projects and my resume.
             </p>
             <p>
-              I have not updated this page since <b>2004</b>. Sorry for the inconvenience.
-              Please sign my guestbook. {showPhoto && <i>(nice, you clicked the photo — it works!)</i>}
+              I have not updated this page since <b>2004</b>. Which is impressive, since I was
+              born on <b>07-11-2005</b>. Sorry for the inconvenience. Please sign my guestbook.
+              {showPhoto && <i>(nice, you clicked the photo — it works!)</i>}
             </p>
           </div>
         </div>
@@ -76,7 +77,7 @@ export default function Gate() {
           )}
         </div>
 
-        <hr />
+        <hr className="gate__hr--tight" />
 
         <div className="gate__foot">
           <span>Last modified: 12 Nov 2004</span>
@@ -84,10 +85,10 @@ export default function Gate() {
           <span>visitors since 1999</span>
         </div>
         <div className="gate__links">
-          <a href={`mailto:${profileInfo.email}`}>e-mail me</a> |
-          <a href="/all"> guestbook</a> |
-          <a href={profileInfo.github} target="_blank" rel="noopener noreferrer"> my links</a> |
-          <a href={profileInfo.mainSite} target="_blank" rel="noopener noreferrer"> webring</a>
+          <a href={`mailto:${profileInfo.email}`}>e-mail me</a>&nbsp; |&nbsp;
+          <a href="/all">guestbook</a>&nbsp; |&nbsp;
+          <a href={profileInfo.github} target="_blank" rel="noopener noreferrer">my links</a>&nbsp; |&nbsp;
+          <a className="visited" href={profileInfo.mainSite} target="_blank" rel="noopener noreferrer">webring</a>
         </div>
         <div className="gate__uc">*** UNDER CONSTRUCTION ***</div>
       </div>

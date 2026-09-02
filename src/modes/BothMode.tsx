@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { profileInfo, projects, Project } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
 import UfoShooter from './games/UfoShooter';
+import BothBoot from './BothBoot';
+import { prefersReducedMotion } from '../hooks/useBoot';
 import './both.css';
 
 const TYPE_TEXT = "Glad you stopped in. I build products, then I try to break them. So — what are we building?";
@@ -15,6 +17,8 @@ const SENSITIVITY = 0.8;
 export default function BothMode() {
   const [typed, setTyped] = useState('');
   const [done, setDone] = useState(false);
+  // system has to come online before the page is handed over
+  const [booted, setBooted] = useState(prefersReducedMotion);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // Mainframe hero: scrub the video with horizontal mouse movement.
@@ -44,7 +48,10 @@ export default function BothMode() {
     return () => { window.removeEventListener('mousemove', onMove); video.removeEventListener('seeked', onSeeked); };
   }, []);
 
+  // typing only starts once the preloader is out of the way, otherwise the
+  // line finishes behind the curtain and the visitor never sees it type
   useEffect(() => {
+    if (!booted) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) { setTyped(TYPE_TEXT); setDone(true); return; }
     let i = 0;
@@ -55,17 +62,21 @@ export default function BothMode() {
       setTimeout(tick, 34);
     }, 500);
     return () => clearTimeout(start);
-  }, []);
+  }, [booted]);
 
   const copyEmail = () => { try { navigator.clipboard.writeText(profileInfo.email); } catch { /* ignore */ } };
 
   return (
     <div className="m-both">
-      {/* entrance: two panels split apart to reveal the page */}
-      <div className="both-enter" aria-hidden="true"><span /><span /></div>
+      {/* Preloader: the merged build assembles, then the panels split apart */}
+      {!booted && <BothBoot onDone={() => setBooted(true)} />}
+      <div className={`both-enter ${booted ? 'go' : ''}`} aria-hidden="true"><span /><span /></div>
 
       <div className="bnav">
-        <Link to="/" className="bnav__logo">Sujeet Kansal<span style={{ color: 'var(--dim)' }}>✳</span></Link>
+        <Link to="/" className="bnav__logo">
+          <img src="/sujeet_logo.png" alt="" className="bnav__mark" />
+          Sujeet Kansal
+        </Link>
         <div className="bnav__links">
           <a href="#work">Work</a>
           <Link to="/dev">Builder</Link>

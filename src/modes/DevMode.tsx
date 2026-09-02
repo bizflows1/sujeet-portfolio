@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { profileInfo, projects, Project } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
 import CarRace from './games/CarRace';
+import DevBoot from './DevBoot';
+import { prefersReducedMotion } from '../hooks/useBoot';
 import './dev.css';
 
 const HEADLINE = 'I build full-stack, secure products — end to end.';
@@ -14,6 +16,8 @@ const REVEAL_IMG = 'https://soft-zoom-63098134.figma.site/_assets/v11/6be2165e31
 
 export default function DevMode() {
   const [menuOpen, setMenuOpen] = useState(false);
+  // the build has to pass before the site is handed over
+  const [booted, setBooted] = useState(prefersReducedMotion);
   const heroRef = useRef<HTMLDivElement | null>(null);
 
   const devProjects = projects.filter((p) => p.category !== 'security-iot');
@@ -39,9 +43,10 @@ export default function DevMode() {
   }, [menuOpen]);
 
   return (
-    <div className="m-dev">
-      {/* Splash */}
-      <div className="dev-splash">
+    <div className={`m-dev ${booted ? 'is-ready' : ''}`}>
+      {/* Preloader: build log, then the accent curtain lifts */}
+      {!booted && <DevBoot onDone={() => setBooted(true)} />}
+      <div className={`dev-splash ${booted ? 'go' : ''}`}>
         <div className="dev-splash__row dev-splash__row--t">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="dev-splash__box" />)}</div>
         <div className="dev-splash__row dev-splash__row--b">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="dev-splash__box" />)}</div>
       </div>

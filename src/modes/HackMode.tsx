@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { profileInfo, projects, skillCategories, Project } from '../data/portfolioData';
 import ModeSwitch from './ModeSwitch';
-import FlappyBird from './games/FlappyBird';
-import DinoRun from './games/DinoRun';
+import Emberwing from './games/Emberwing';
+import OutbackRun from './games/OutbackRun';
 import HackTerminal from './HackTerminal';
 import './hack.css';
 
@@ -73,7 +73,7 @@ export default function HackMode() {
           {BOOT_LINES.map((l) => <div key={l} className="hack-boot__line">{l}</div>)}
           <div className="hack-boot__grant">
             ACCESS GRANTED
-            <span className="warn">⦿ YOU ARE UNDER SURVEILLANCE</span>
+            <span className="warn"><i className="warn__dot" aria-hidden="true" />YOU ARE UNDER SURVEILLANCE</span>
           </div>
           <div className="hack-boot__skip">[ click / any key to skip ]</div>
         </div>
@@ -183,8 +183,8 @@ export default function HackMode() {
         <section id="arcade" className="sec">
           <div className="sec__head"><span>&gt; ARCADE</span><span className="cmd">./games --offline-mode</span></div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 26, alignItems: 'start' }}>
-            <FlappyBird />
-            <DinoRun />
+            <Emberwing />
+            <OutbackRun />
           </div>
         </section>
 

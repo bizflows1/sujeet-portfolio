@@ -4,26 +4,30 @@ import { profileInfo, projects, skillCategories, certifications } from '../data/
 // A small interactive shell. It's a toy, but it reads real portfolio data and
 // keeps the security-console vibe. `scan` prints a canned recon report — no
 // packets are actually sent (says so at the end so nobody gets the wrong idea).
-type Line = { t: 'in' | 'out'; text: string };
+type Line = { t: 'in' | 'out' | 'help'; text: string };
 
-const HELP = [
-  'available commands:',
-  '  help              this list',
-  '  whoami            who runs this box',
-  '  about             the short version',
-  '  ls                list the ops',
-  '  cat <op>          open one (e.g. cat securekro)',
-  '  skills            the arsenal',
-  '  scan <target>     recon a host (demo)',
-  '  contact           how to reach me',
-  '  certs             credentials',
-  '  clear             wipe the screen',
+const COMMANDS: [string, string][] = [
+  ['help', 'this list'],
+  ['whoami', 'who runs this box'],
+  ['about', 'the short version'],
+  ['ls', 'list the ops'],
+  ['cat <op>', 'open one (e.g. cat securekro)'],
+  ['skills', 'the arsenal'],
+  ['scan <target>', 'recon a host (demo)'],
+  ['contact', 'how to reach me'],
+  ['certs', 'credentials'],
+  ['clear', 'wipe the screen'],
 ];
+
+const HELP_LINE: Line = { t: 'help', text: '' };
 
 export default function HackTerminal() {
   const secOps = projects.filter((p) => p.category === 'security-iot' || p.id === 'einsteinsys');
   const [lines, setLines] = useState<Line[]>([
-    { t: 'out', text: "breaker-shell v1.3  —  type 'help' and hit enter" },
+    { t: 'out', text: 'breaker-shell v1.3  —  session opened as visitor' },
+    { t: 'out', text: 'available commands:' },
+    HELP_LINE,
+    { t: 'out', text: "pick one and hit enter. 'help' brings this list back." },
   ]);
   const [val, setVal] = useState('');
   const bodyRef = useRef<HTMLDivElement | null>(null);
@@ -41,7 +45,7 @@ export default function HackTerminal() {
     const arg = args.join(' ').toLowerCase();
 
     switch (name.toLowerCase()) {
-      case 'help': print(HELP); break;
+      case 'help': setLines((l) => [...l, { t: 'out', text: 'available commands:' }, HELP_LINE]); break;
       case 'whoami': print(['sujeet_kansal — full-stack engineer × ethical hacker (EC-Council CEH)']); break;
       case 'about': print([profileInfo.shortIntro]); break;
       case 'ls': print(['security ops:', ...secOps.map((p) => `  ${p.id.padEnd(14)} ${p.title}`)]); break;
@@ -83,12 +87,26 @@ export default function HackTerminal() {
   return (
     <div className="term" onClick={() => inputRef.current?.focus()}>
       <div className="term__bar"><span className="dot r" /><span className="dot y" /><span className="dot g" /><span className="term__title">breaker@sujeet — shell</span></div>
-      <div className="term__body" ref={bodyRef}>
-        {lines.map((l, i) => (
-          <div key={i} className={l.t === 'in' ? 'term__in' : 'term__out'}>
-            {l.t === 'in' ? <span className="term__prompt">visitor@sujeet:~$ </span> : null}{l.text}
-          </div>
-        ))}
+      {/* data-lenis-prevent: let the wheel scroll THIS box natively instead of
+          Lenis smooth-scrolling the page behind it (CSS overscroll-behavior
+          stops the scroll chaining once we hit the top/bottom of the log) */}
+      <div className="term__body" ref={bodyRef} data-lenis-prevent>
+        {lines.map((l, i) =>
+          l.t === 'help' ? (
+            <div key={i} className="term__help">
+              {COMMANDS.map(([cmd, desc]) => (
+                <div key={cmd} className="term__helprow">
+                  <i>{cmd}</i>
+                  <span>{desc}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div key={i} className={l.t === 'in' ? 'term__in' : 'term__out'}>
+              {l.t === 'in' ? <span className="term__prompt">visitor@sujeet:~$ </span> : null}{l.text}
+            </div>
+          ),
+        )}
         <div className="term__line">
           <span className="term__prompt">visitor@sujeet:~$ </span>
           <input
