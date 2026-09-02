@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import SlidePuzzle from './games/SlidePuzzle';
 import './notfound.css';
 
-// PLACEHOLDER asset (TinyTrails template demo) — replace with your own AI-generated mascot video.
-const MASCOT_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260713_234424_b1332b69-2e69-4302-8dbc-40f86846afbd.mp4';
+// The 404 mascot: a moth, after the first real computer bug. Square, pure-white
+// background (the CSS multiply-blends it away) and ping-pong looped.
+const MASCOT_VIDEO = '/moth_404.mp4';
 
 export default function NotFound() {
   const [showGame, setShowGame] = useState(false);
@@ -15,7 +15,7 @@ export default function NotFound() {
 
       <nav className="m-404__nav">
         <Link to="/" className="m-404__logo">
-          <span className="dots"><i /><i /><i /><i /></span> Sujeet
+          <img src="/sujeet_avatar.png" alt="" className="m-404__mark" /> Sujeet
         </Link>
         <div className="m-404__pills">
           <Link to="/dev">Builder</Link>
@@ -30,12 +30,17 @@ export default function NotFound() {
           <video src={MASCOT_VIDEO} autoPlay loop muted playsInline />
         </div>
         <p className="m-404__msg">
-          Oops, something went wrong!
-          <b>This page does not exist.</b>
+          Meet the world&rsquo;s first computer bug.
+          <b>
+            In 1947 he flew into Harvard&rsquo;s Mark II and jammed Relay #70. The
+            engineers taped him into the logbook &mdash; &ldquo;first actual case of
+            bug being found.&rdquo;
+          </b>
+          <i>He hasn&rsquo;t stopped since. This page is his latest work.</i>
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link to="/" className="m-404__home">← Go back home</Link>
-          <button className="m-404__home" style={{ background: 'transparent', border: '2px solid #fff' }} onClick={() => setShowGame(true)}>🎮 bored? play</button>
+          <button className="m-404__home m-404__home--ghost" onClick={() => setShowGame(true)}>🎮 bored? play</button>
         </div>
       </div>
 

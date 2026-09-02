@@ -9,15 +9,41 @@ import './dev.css';
 
 const HEADLINE = 'I build full-stack, secure products — end to end.';
 
-// PLACEHOLDER assets (Vision Reveal template demo) — replace with your own AI-generated
-// base + "fire" reveal images. Base shows normally; reveal shows under the cursor spotlight.
-const BASE_IMG = 'https://soft-zoom-63098134.figma.site/_assets/v11/5c9f982199fde1d9b85a20e5396f0fa7bacaf9a3.png?w=2560';
-const REVEAL_IMG = 'https://soft-zoom-63098134.figma.site/_assets/v11/6be2165e31648955b4e071f4cf2a50bc572b9bfd.png?w=1536';
+// Voxel portrait pair. Base shows normally; the glitched "breaker" version shows
+// only under the cursor spotlight, so both must share identical framing.
+const BASE_IMG = '/dev_hero_base.jpg';
+const REVEAL_IMG = '/dev_hero_reveal.jpg';
+
+// Live code-glitch field. The glyphs baked into the reveal image only sit around
+// the figure, so this layer repeats the same effect across the whole hero — same
+// cursor spotlight, so the two read as one. Scatter is a deterministic jittered
+// grid, which keeps coverage even instead of clumping.
+const TOKENS = ['DATA_ERR', 'ERROR', 'SEGFAULT', 'OVERFLOW', 'NULL', 'TRACE',
+  '0x0F', '0xA4', '0xFF', '0xDEAD', '0011', '1010', '0110', '</>', '&', '|', '::', '.', '/*'];
+const COLS = 13;
+const ROWS = 9;
+const CODE_GLYPHS = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const rand = (n: number) => {
+    const s = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  return {
+    t: TOKENS[Math.floor(rand(1) * TOKENS.length)],
+    x: ((i % COLS) + 0.5 + (rand(2) - 0.5) * 0.9) * (100 / COLS),
+    y: (Math.floor(i / COLS) + 0.5 + (rand(3) - 0.5) * 0.9) * (100 / ROWS),
+    s: 11 + rand(4) * 15,
+    o: 0.55 + rand(5) * 0.45,
+    d: rand(6) * 3.4,
+  };
+});
 
 export default function DevMode() {
   const [menuOpen, setMenuOpen] = useState(false);
   // the build has to pass before the site is handed over
   const [booted, setBooted] = useState(prefersReducedMotion);
+  // The spotlight is invisible until the cursor is actually over the hero, so a
+  // nudge sits there until the visitor moves once — then it retires for good.
+  const [hintSeen, setHintSeen] = useState(false);
   const heroRef = useRef<HTMLDivElement | null>(null);
 
   const devProjects = projects.filter((p) => p.category !== 'security-iot');
@@ -26,10 +52,12 @@ export default function DevMode() {
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
+    let nudged = false;
     const move = (e: MouseEvent) => {
       const r = hero.getBoundingClientRect();
       hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
       hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+      if (!nudged) { nudged = true; setHintSeen(true); }
     };
     const leave = () => { hero.style.setProperty('--mx', '-999px'); hero.style.setProperty('--my', '-999px'); };
     hero.addEventListener('mousemove', move);
@@ -53,7 +81,7 @@ export default function DevMode() {
 
       {/* Nav */}
       <div className="devnav">
-        <Link to="/" className="devnav__logo">SK<span style={{ color: 'var(--accent)' }}>.</span></Link>
+        <Link to="/" className="devnav__logo"><img src="/sujeet_avatar.png" alt="" className="devnav__mark" /><span className="devnav__word">SK<span style={{ color: 'var(--accent)' }}>.</span></span></Link>
         <button className={`burger ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">
           <span className="bar" /><span className="bar" />
         </button>
@@ -80,6 +108,16 @@ export default function DevMode() {
         <div className="devhero__big"><h2>BUILDER</h2></div>
         <div className="devhero__photo" style={{ backgroundImage: `url('${BASE_IMG}')` }} />
         <div className="devhero__reveal" style={{ backgroundImage: `url('${REVEAL_IMG}')` }} />
+        <div className="devhero__code" aria-hidden="true">
+          {CODE_GLYPHS.map((g, i) => (
+            <span
+              key={i}
+              style={{ left: `${g.x}%`, top: `${g.y}%`, fontSize: `${g.s}px`, animationDelay: `${g.d}s`, '--o': g.o } as React.CSSProperties}
+            >
+              {g.t}
+            </span>
+          ))}
+        </div>
         <div className="devhero__content">
           <h1 className="devhero__headline">
             {HEADLINE.split(' ').map((w, i) => (
@@ -89,6 +127,10 @@ export default function DevMode() {
           <a href="#work" className="devhero__cta">
             <button className="dev-pill"><span className="t">See the work</span><span className="c">→</span></button>
           </a>
+        </div>
+        <div className={`devhero__hint ${hintSeen ? 'is-gone' : ''}`} aria-hidden="true">
+          <span className="devhero__hintring" />
+          move your cursor over the portrait
         </div>
       </main>
 

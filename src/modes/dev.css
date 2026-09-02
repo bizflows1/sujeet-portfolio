@@ -60,7 +60,12 @@
 
 /* Nav */
 .m-dev .devnav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(18px,4vw,40px); }
-.m-dev .devnav__logo { font-weight: 800; letter-spacing: -.03em; font-size: 20px; mix-blend-mode: difference; color: #fff; }
+/* The wordmark keeps its difference blend so it inverts against whatever scrolls
+   behind it. The avatar brings its own dark card, so it has to stay out of that
+   blend — inverted, its 3D shading just turns to mud. */
+.m-dev .devnav__logo { display: inline-flex; align-items: center; gap: 9px; }
+.m-dev .devnav__mark { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; }
+.m-dev .devnav__word { font-weight: 800; letter-spacing: -.03em; font-size: 20px; mix-blend-mode: difference; color: #fff; }
 .m-dev .burger { width: 54px; height: 54px; border-radius: 50%; border: none; cursor: pointer; background: var(--cream); display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; transition: background .3s; }
 .m-dev .burger:hover, .m-dev .burger.open { background: #0b0b0b; }
 .m-dev .burger .bar { width: 24px; height: 2px; background: #111; transition: all .3s; }
@@ -96,6 +101,32 @@
 .m-dev .devhero__reveal { z-index: 7; pointer-events: none;
   -webkit-mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%);
   mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%); }
+/* Live code-glitch field: the reveal image only carries glyphs around the figure,
+   so this layer spreads them over the whole hero under the same spotlight mask. */
+.m-dev .devhero__code { position: absolute; top: 8vh; bottom: 0; left: 0; right: 0; z-index: 7; pointer-events: none;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500;
+  -webkit-mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%);
+  mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%); }
+@media (min-width:768px){ .m-dev .devhero__code { top: 0; } }
+/* Nudge: the spotlight gives nothing away until the cursor is on the hero, so
+   say so — then get out of the way permanently on first move. */
+.m-dev .devhero__hint { position: absolute; left: clamp(18px, 4vw, 40px); bottom: 26px; z-index: 9;
+  display: flex; align-items: center; gap: 10px; pointer-events: none;
+  font-size: 13px; letter-spacing: .04em; color: #6f6a66; opacity: 1;
+  animation: devHintPulse 2.6s ease-in-out infinite; transition: opacity .5s ease; }
+.m-dev .devhero__hint.is-gone { opacity: 0; animation: none; }
+.m-dev .devhero__hintring { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--accent); flex: none;
+  animation: devHintRing 2.6s ease-in-out infinite; }
+@keyframes devHintPulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+@keyframes devHintRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.45); } }
+@media (hover: none) { .m-dev .devhero__hint { display: none; } }
+.m-dev .devhero__code span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  color: #8ef2c8; text-shadow: 0 0 10px rgba(110,231,183,.75), 0 0 22px rgba(110,231,183,.35);
+  opacity: var(--o); animation: devGlyph 3.4s ease-in-out infinite; }
+@keyframes devGlyph {
+  0%, 100% { opacity: var(--o); transform: translate(-50%, -50%); }
+  50% { opacity: calc(var(--o) * .3); transform: translate(-50%, calc(-50% - 7px)); }
+}
 .m-dev .devhero__content { position: relative; z-index: 8; max-width: 1500px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px clamp(18px,4vw,40px) clamp(150px, 24vh, 260px); pointer-events: none; }
 .m-dev .devhero__headline { font-size: clamp(22px, 4vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: #111; max-width: 480px; pointer-events: auto; }
 .m-dev .word { display: inline-block; margin-right: .3em; opacity: 0; }
@@ -128,6 +159,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dev-splash, .dev-boot { display: none !important; }
+  .m-dev .devhero__code span, .m-dev .devhero__hint, .m-dev .devhero__hintring { animation: none !important; }
   .dev-splash__box, .m-dev .devhero__big h2, .m-dev .devhero__photo, .m-dev .word, .m-dev .devhero__cta { animation: none !important; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 }
 

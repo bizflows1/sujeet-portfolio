@@ -9,14 +9,18 @@ import './both.css';
 
 const TYPE_TEXT = "Glad you stopped in. I build products, then I try to break them. So — what are we building?";
 
-// PLACEHOLDER asset (Mainframe template demo) — replace with your own AI-generated video.
-const HERO_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260530_042513_df96a13b-6155-4f6e-8b93-c9dee66fba08.mp4';
+// Scrubbed by horizontal mouse movement, not played — so it is encoded all-intra
+// (every frame a keyframe), otherwise each seek decodes from the last keyframe
+// and the scrub feels like mud.
+const HERO_VIDEO = '/both_hero.mp4';
 const SENSITIVITY = 0.8;
 
 export default function BothMode() {
   const [typed, setTyped] = useState('');
   const [done, setDone] = useState(false);
+  // The hero only reacts once the mouse actually travels, so the nudge stays put
+  // until it does — then retires, since it has done its job.
+  const [hintSeen, setHintSeen] = useState(false);
   // system has to come online before the page is handed over
   const [booted, setBooted] = useState(prefersReducedMotion);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -28,6 +32,7 @@ export default function BothMode() {
     let prevX: number | null = null;
     let target = 0;
     let seeking = false;
+    let nudged = false;
     const doSeek = () => {
       if (!video.duration || Number.isNaN(video.duration)) return;
       if (Math.abs(video.currentTime - target) < 0.01) { seeking = false; return; }
@@ -36,6 +41,7 @@ export default function BothMode() {
     };
     const onMove = (e: MouseEvent) => {
       if (prevX === null) { prevX = e.clientX; return; }
+      if (!nudged && Math.abs(e.clientX - prevX) > 2) { nudged = true; setHintSeen(true); }
       const delta = e.clientX - prevX;
       prevX = e.clientX;
       const dur = video.duration || 0;
@@ -74,7 +80,7 @@ export default function BothMode() {
 
       <div className="bnav">
         <Link to="/" className="bnav__logo">
-          <img src="/sujeet_logo.png" alt="" className="bnav__mark" />
+          <img src="/sujeet_avatar.png" alt="" className="bnav__mark" />
           Sujeet Kansal
         </Link>
         <div className="bnav__links">
@@ -104,7 +110,7 @@ export default function BothMode() {
             </div>
           </div>
         </div>
-        <div className="bhero__hint">move your mouse horizontally ⟷</div>
+        <div className={`bhero__hint ${hintSeen ? 'is-gone' : ''}`} aria-hidden="true">move your mouse horizontally ⟷</div>
       </section>
 
       <section id="work" className="bwork">

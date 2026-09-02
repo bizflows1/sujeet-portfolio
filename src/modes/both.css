@@ -12,7 +12,9 @@
 /* Nav */
 .m-both .bnav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px,4vw,40px); }
 .m-both .bnav__logo { display: inline-flex; align-items: center; gap: 9px; font-family: var(--f-head); font-weight: 800; letter-spacing: -.02em; font-size: 22px; }
-.m-both .bnav__mark { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+/* The carded avatar, not the bare monogram — the mark is white, and this mode’s
+   ground is off-white, so it needs to bring its own dark card. */
+.m-both .bnav__mark { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
 .m-both .bnav__links { display: none; gap: 26px; font-size: 18px; }
 .m-both .bnav__links a:hover { opacity: .6; }
 @media (min-width:768px){ .m-both .bnav__links { display: flex; } }
@@ -60,8 +62,19 @@
 .m-both .bhero > .wrap { flex: 1; width: 100%; }
 .m-both .bhero__inner { z-index: 2; }
 .m-both .bhero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% center; z-index: 0; }
-.m-both .bhero__hint { position: absolute; left: clamp(18px, 4vw, 40px); bottom: 22px; z-index: 2; font-size: 13px; color: var(--dim); letter-spacing: .04em; }
-@media (max-width: 760px) { .m-both .bhero__video { opacity: .45; object-position: 70% center; } }
+/* Nudge: nothing on screen says the hero is scrubbable, so say it — then retire
+   on the first real mouse travel. */
+.m-both .bhero__hint { position: absolute; left: clamp(18px, 4vw, 40px); bottom: 22px; z-index: 2;
+  display: flex; align-items: center; gap: 10px; pointer-events: none;
+  font-size: 13px; color: #55534e; letter-spacing: .04em; opacity: 1;
+  animation: bHintPulse 2.6s ease-in-out infinite; transition: opacity .5s ease; }
+.m-both .bhero__hint.is-gone { opacity: 0; animation: none; }
+@keyframes bHintPulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+@media (max-width: 760px) {
+  .m-both .bhero__video { opacity: .45; object-position: 70% center; }
+  /* No cursor to move on touch, and it collides with the mode switch anyway. */
+  .m-both .bhero__hint { display: none; }
+}
 
 /* Entrance — two panels split apart on load */
 /* ---------------------------------------------------------------
