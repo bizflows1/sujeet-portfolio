@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 const SOLVED = [1, 2, 3, 4, 5, 6, 7, 8, 0];
 const adj = (a: number, b: number) => {
@@ -32,6 +32,23 @@ export default function SlidePuzzle() {
     setTiles(t); setMoves((m) => m + 1);
   };
   const restart = () => { setTiles(shuffle()); setMoves(0); };
+
+  // arrows push a neighbour into the gap — the direction is the way the TILE moves
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const off = { ArrowUp: 3, ArrowDown: -3, ArrowLeft: 1, ArrowRight: -1 }[e.key];
+      if (off === undefined) return;
+      e.preventDefault();
+      const blank = tiles.indexOf(0);
+      const from = blank + off;
+      if (from < 0 || from > 8 || !adj(from, blank)) return;
+      const t = [...tiles];
+      [t[blank], t[from]] = [t[from], t[blank]];
+      setTiles(t); setMoves((m) => m + 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tiles]);
 
   return (
     <div className="mini-game">
