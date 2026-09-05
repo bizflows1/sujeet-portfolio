@@ -16,6 +16,7 @@ export interface Project {
   githubUrl?: string;
   category: 'client' | 'personal' | 'ai-ml' | 'hackathon' | 'security-iot';
   reviews?: Review[];
+  featured?: boolean;
 }
 
 export interface Experience {
@@ -323,7 +324,8 @@ export const projects: Project[] = [
     ],
     techStack: ["React", "React Router", "Express", "Gemini API", "Tailwind CSS", "Vite"],
     liveUrl: "https://taxamc.com",
-    category: "client"
+    category: "client",
+    featured: true
   },
   {
     id: "revvmotiv",
@@ -337,7 +339,8 @@ export const projects: Project[] = [
     ],
     techStack: ["Next.js", "React", "Laravel", "PHP", "Chart.js"],
     liveUrl: "https://revvmotiv.com",
-    category: "client"
+    category: "client",
+    featured: true
   },
   {
     id: "gayatri",
@@ -379,7 +382,8 @@ export const projects: Project[] = [
     ],
     techStack: ["React.js", "Node.js", "Express", "OTP Auth", "File Upload API", "Tailwind CSS"],
     githubUrl: "https://github.com/white-venom",
-    category: "hackathon"
+    category: "hackathon",
+    featured: true
   },
   {
     id: "netshield",
@@ -408,6 +412,7 @@ export const projects: Project[] = [
     techStack: ["React", "Express", "Node.js", "Gemini API", "Supabase", "Tailwind CSS"],
     liveUrl: "https://caakanksha.com",
     category: "client",
+    featured: true,
     reviews: [
       {
         clientName: "Akanksha Shashank",
@@ -579,7 +584,8 @@ export const projects: Project[] = [
     ],
     techStack: ["Next.js 14", "TypeScript", "Prisma", "Postgres", "Gemini API", "Tailwind CSS"],
     githubUrl: "https://github.com/white-venom",
-    category: "ai-ml"
+    category: "ai-ml",
+    featured: true
   },
   {
     id: "securekro",
@@ -1088,7 +1094,8 @@ export const projects: Project[] = [
     techStack: ["C++", "TypeScript", "LSM-Tree", "Bloom Filter", "Write-Ahead Log"],
     liveUrl: "https://white-venom.github.io/kettle-lsm/",
     githubUrl: "https://github.com/white-venom/kettle-lsm",
-    category: "personal"
+    category: "personal",
+    featured: true
   },
   {
     id: "route-planner",

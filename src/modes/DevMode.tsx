@@ -9,6 +9,14 @@ import './dev.css';
 
 const HEADLINE = 'I build full-stack, secure products — end to end.';
 
+const CATEGORY_LABELS: Record<string, string> = {
+  client: 'Client work',
+  personal: 'Personal',
+  'ai-ml': 'AI / ML',
+  hackathon: 'Hackathon',
+};
+const VISIBLE_COUNT = 6;
+
 // Voxel portrait pair. Base shows normally; the glitched "breaker" version shows
 // only under the cursor spotlight, so both must share identical framing.
 const BASE_IMG = '/dev_hero_base.jpg';
@@ -45,8 +53,14 @@ export default function DevMode() {
   // nudge sits there until the visitor moves once — then it retires for good.
   const [hintSeen, setHintSeen] = useState(false);
   const heroRef = useRef<HTMLDivElement | null>(null);
+  const [category, setCategory] = useState<'all' | Project['category']>('all');
+  const [showAll, setShowAll] = useState(false);
 
   const devProjects = projects.filter((p) => p.category !== 'security-iot');
+  const featuredProjects = devProjects.filter((p) => p.featured);
+  const categories = Array.from(new Set(devProjects.map((p) => p.category)));
+  const filteredProjects = category === 'all' ? devProjects : devProjects.filter((p) => p.category === category);
+  const displayedProjects = showAll ? filteredProjects : filteredProjects.slice(0, VISIBLE_COUNT);
 
   // Spotlight reveal follows the cursor over the hero.
   useEffect(() => {
@@ -138,13 +152,13 @@ export default function DevMode() {
       <section id="work" className="devwork">
         <div className="devwork__inner">
           <div className="devwork__head">
-            <h2>Selected builds</h2>
-            <span>full-stack · AI · client SaaS</span>
+            <h2>Featured work</h2>
+            <span>{featuredProjects.length} handpicked builds</span>
           </div>
-          <div className="devgrid">
-            {devProjects.map((p: Project) => (
-              <a key={p.id} className="dev-card" href={p.liveUrl || p.githubUrl || '#'} target="_blank" rel="noopener noreferrer">
-                <span className="dev-card__cat">{p.category === 'ai-ml' ? 'AI / ML' : p.category}</span>
+          <div className="devgrid devgrid--featured">
+            {featuredProjects.map((p: Project) => (
+              <a key={p.id} className="dev-card dev-card--featured" href={p.liveUrl || p.githubUrl || '#'} target="_blank" rel="noopener noreferrer">
+                <span className="dev-card__cat">{CATEGORY_LABELS[p.category] || p.category}</span>
                 <span className="dev-card__title">{p.title}</span>
                 <span className="dev-card__desc">{p.description}</span>
                 <span className="dev-card__tags">
@@ -153,6 +167,42 @@ export default function DevMode() {
               </a>
             ))}
           </div>
+        </div>
+
+        <div className="devwork__inner" style={{ marginTop: 48 }}>
+          <div className="devwork__head">
+            <h2>Selected builds</h2>
+            <select
+              className="devwork__select"
+              value={category}
+              onChange={(e) => { setCategory(e.target.value as typeof category); setShowAll(false); }}
+              aria-label="Filter projects by category"
+            >
+              <option value="all">All ({devProjects.length})</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {CATEGORY_LABELS[c] || c} ({devProjects.filter((p) => p.category === c).length})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="devgrid">
+            {displayedProjects.map((p: Project) => (
+              <a key={p.id} className="dev-card" href={p.liveUrl || p.githubUrl || '#'} target="_blank" rel="noopener noreferrer">
+                <span className="dev-card__cat">{CATEGORY_LABELS[p.category] || p.category}</span>
+                <span className="dev-card__title">{p.title}</span>
+                <span className="dev-card__desc">{p.description}</span>
+                <span className="dev-card__tags">
+                  {p.techStack.slice(0, 5).map((t) => <span key={t} className="dev-card__tag">{t}</span>)}
+                </span>
+              </a>
+            ))}
+          </div>
+          {filteredProjects.length > VISIBLE_COUNT && (
+            <button className="devwork__more" onClick={() => setShowAll((v) => !v)}>
+              {showAll ? 'Show less' : `Show all ${filteredProjects.length}`}
+            </button>
+          )}
         </div>
         <div id="track" className="devwork__inner" style={{ marginTop: 48 }}>
           <div className="devwork__head">
