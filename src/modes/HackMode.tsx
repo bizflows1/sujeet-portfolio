@@ -99,11 +99,15 @@ export default function HackMode() {
       </div></aside>
 
       <div className="wrap">
-        {/* Nav */}
+        {/* Nav — logo/CTA stay on one row; links get their own row once they're
+            shown, since all three together never fit inside .wrap's max-width. */}
         <nav className="nav">
-          <div className="logo">
-            <div className="logo__box"><img src="/sujeet_logo_pixel.png" alt="" /></div>
-            <div className="logo__name">SK_BREAKER</div>
+          <div className="nav__top">
+            <div className="logo">
+              <div className="logo__box"><img src="/sujeet_logo_pixel.png" alt="" /></div>
+              <div className="logo__name">SK_BREAKER</div>
+            </div>
+            <a href={profileInfo.resumeUrl} download className="hack-btn">BOOT_STATION</a>
           </div>
           <div className="navlinks">
             <a href="#ops">[ PAYLOADS ]</a>
@@ -112,7 +116,6 @@ export default function HackMode() {
             <a href="#terminal">[ SHELL ]</a>
             <Link to="/all">[ FULL_PROFILE ]</Link>
           </div>
-          <a href={profileInfo.resumeUrl} download className="hack-btn">BOOT_STATION</a>
         </nav>
 
         {/* Hero */}

@@ -58,15 +58,20 @@
 @keyframes devSplashBot{to{transform:translateY(100%)}}
 @keyframes devSplashHide{to{opacity:0;visibility:hidden}}
 
-/* Nav */
-.m-dev .devnav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(18px,4vw,40px); }
-/* The wordmark keeps its difference blend so it inverts against whatever scrolls
-   behind it. The avatar brings its own dark card, so it has to stay out of that
-   blend — inverted, its 3D shading just turns to mud. */
+/* Nav — glassmorphism bar so it stays legible regardless of what scrolls behind
+   it (a plain --cream burger used to vanish against the --cream work section). */
+.m-dev .devnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(18px,4vw,40px);
+  background: rgba(244,241,232,.55);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid rgba(17,17,17,.07);
+}
 .m-dev .devnav__logo { display: inline-flex; align-items: center; gap: 9px; }
 .m-dev .devnav__mark { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; }
-.m-dev .devnav__word { font-weight: 800; letter-spacing: -.03em; font-size: 20px; mix-blend-mode: difference; color: #fff; }
-.m-dev .burger { width: 54px; height: 54px; border-radius: 50%; border: none; cursor: pointer; background: var(--cream); display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; transition: background .3s; }
+.m-dev .devnav__word { font-weight: 800; letter-spacing: -.03em; font-size: 20px; color: var(--ink); }
+.m-dev .burger { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(17,17,17,.08); cursor: pointer; background: rgba(255,255,255,.7); box-shadow: 0 4px 14px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; transition: background .3s; }
 .m-dev .burger:hover, .m-dev .burger.open { background: #0b0b0b; }
 .m-dev .burger .bar { width: 24px; height: 2px; background: #111; transition: all .3s; }
 .m-dev .burger:hover .bar, .m-dev .burger.open .bar { background: #fff; }
@@ -228,7 +233,9 @@
 .dev-edu__ach span { display: block; margin-top: 3px; font-size: .88rem; line-height: 1.5; color: #555; }
 
 .dev-certs { background: #fff; border: 1px solid #e6e0d2; border-radius: 18px; padding: 26px; }
-.dev-certs ul { list-style: none; margin-top: 12px; }
+/* Capped + scrollable so 14 certifications don't tower over the education
+   card next to it — the pair should read as a matched set, not lopsided. */
+.dev-certs ul { list-style: none; margin-top: 12px; max-height: 420px; overflow-y: auto; scrollbar-width: thin; padding-right: 6px; }
 .dev-certs li { padding: 11px 0; border-bottom: 1px solid #f0ebdd; }
 .dev-certs li:last-child { border-bottom: none; }
 .dev-certs li a, .dev-certs li > span { display: block; font-size: .96rem; font-weight: 600; color: #111; }
