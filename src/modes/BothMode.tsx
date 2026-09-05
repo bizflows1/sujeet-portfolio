@@ -9,6 +9,15 @@ import './both.css';
 
 const TYPE_TEXT = "Glad you stopped in. I build products, then I try to break them. So — what are we building?";
 
+const CATEGORY_LABELS: Record<string, string> = {
+  client: 'Client work',
+  personal: 'Personal',
+  'ai-ml': 'AI / ML',
+  hackathon: 'Hackathon',
+  'security-iot': 'Security',
+};
+const VISIBLE_COUNT = 9;
+
 // Scrubbed by horizontal mouse movement, not played — so it is encoded all-intra
 // (every frame a keyframe), otherwise each seek decodes from the last keyframe
 // and the scrub feels like mud.
@@ -24,6 +33,12 @@ export default function BothMode() {
   // system has to come online before the page is handed over
   const [booted, setBooted] = useState(prefersReducedMotion);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [category, setCategory] = useState<'all' | Project['category']>('all');
+  const [showAll, setShowAll] = useState(false);
+
+  const projectCategories = Array.from(new Set(projects.map((p) => p.category)));
+  const filteredProjects = category === 'all' ? projects : projects.filter((p) => p.category === category);
+  const displayedProjects = showAll ? filteredProjects : filteredProjects.slice(0, VISIBLE_COUNT);
 
   // Mainframe hero: scrub the video with horizontal mouse movement.
   useEffect(() => {
@@ -152,12 +167,24 @@ export default function BothMode() {
         <div className="wrap">
           <div className="bwork__head">
             <h2>Everything</h2>
-            <span>{projects.length} projects · client · AI · mobile · security</span>
+            <select
+              className="bwork__select"
+              value={category}
+              onChange={(e) => { setCategory(e.target.value as typeof category); setShowAll(false); }}
+              aria-label="Filter projects by category"
+            >
+              <option value="all">All {projects.length} projects</option>
+              {projectCategories.map((c) => (
+                <option key={c} value={c}>
+                  {CATEGORY_LABELS[c] || c} ({projects.filter((p) => p.category === c).length})
+                </option>
+              ))}
+            </select>
           </div>
           <div className="bgrid">
-            {projects.map((p: Project) => (
+            {displayedProjects.map((p: Project) => (
               <a key={p.id} className="b-card" href={p.liveUrl || p.githubUrl || '#'} target="_blank" rel="noopener noreferrer">
-                <span className="b-card__cat">{p.category === 'ai-ml' ? 'AI / ML' : p.category === 'security-iot' ? 'Security' : p.category}</span>
+                <span className="b-card__cat">{CATEGORY_LABELS[p.category] || p.category}</span>
                 <span className="b-card__title">{p.title}</span>
                 <span className="b-card__sub">{p.subtitle}</span>
                 <span className="b-card__tags">
@@ -166,6 +193,11 @@ export default function BothMode() {
               </a>
             ))}
           </div>
+          {filteredProjects.length > VISIBLE_COUNT && (
+            <button className="bwork__more" onClick={() => setShowAll((v) => !v)}>
+              {showAll ? 'Show less' : `Show all ${filteredProjects.length}`}
+            </button>
+          )}
         </div>
       </section>
 
