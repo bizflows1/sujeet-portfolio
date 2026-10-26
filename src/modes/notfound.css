@@ -1,43 +1,59 @@
-/* ===== 404 — TinyTrails-style (orange, mascot video) ===== */
-.m-404 { width: 100%; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
-  background: linear-gradient(180deg, #ff8233 0%, #fdac55 100%); color: #fff;
-  font-family: 'Inter', system-ui, sans-serif; position: relative; isolation: isolate; }
+/* ===== 404 — white page, moth mascot. Palette sampled from the mascot itself:
+   charcoal body, slate-teal wings. White ground matters: the video has a white
+   background and multiply-blends it away, so anything but a near-white backdrop
+   tints the moth (an orange page turned its teal wings brown). ===== */
+.m-404 {
+  --ink: #14171c;      /* moth body charcoal */
+  --dim: #5b6670;      /* antennae grey */
+  --teal: #23353d;     /* deep wing */
+  --teal-2: #2d3e49;   /* wing panel */
+  --ghost: #e7edef;    /* the giant 404 */
+  --line: #dde4e6;
+  width: 100%; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #ffffff 0%, #eef1f2 100%); color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif; position: relative; isolation: isolate;
+}
 
 /* ghost 404 behind */
 .m-404__big { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 96%); mask-image: linear-gradient(to bottom, #000 40%, transparent 96%); }
-.m-404__big span { font-weight: 900; line-height: .9; letter-spacing: -.02em; white-space: nowrap; color: #fff; opacity: .55;
+.m-404__big span { font-weight: 900; line-height: .9; letter-spacing: -.02em; white-space: nowrap; color: var(--ghost);
   font-size: clamp(200px, 46vw, 720px); transform: scaleX(1.15); }
 
 /* nav */
 .m-404__nav { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(16px,3vw,48px); flex: none; }
-.m-404__logo { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 20px; }
-.m-404__logo .dots { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-right: 2px; }
-.m-404__logo .dots i { width: 11px; height: 11px; background: #fff; border-radius: 50%; }
+.m-404__logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--ink); }
+/* The carded avatar, not the bare monogram — the mark is white and so is this
+   page, so it has to bring its own dark ground. */
+.m-404__mark { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
 .m-404__pills { display: none; gap: 4px; }
 @media (min-width: 768px) { .m-404__pills { display: flex; } }
-.m-404__pills a { padding: 6px 16px; font-size: 14px; font-weight: 500; border-radius: 999px; background: #fff; color: #f16524; transition: opacity .2s; }
-.m-404__pills a:hover { opacity: .9; }
-.m-404__menu { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; background: #f16524; color: #fff; font-size: 14px; font-weight: 500; }
+.m-404__pills a { padding: 6px 16px; font-size: 14px; font-weight: 500; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--teal); transition: background .2s, color .2s; }
+.m-404__pills a:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+.m-404__menu { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; }
 
-/* center stack — mascot, then message, then button (no overlap) */
-.m-404__stage { position: relative; z-index: 10; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 4px 16px clamp(20px, 4vh, 40px); }
+/* center stack — mascot, then message, then buttons (no overlap) */
+/* No z-index here on purpose: it would open a stacking context and the mascot's
+   mix-blend-mode would have no page backdrop left to multiply against. */
+.m-404__stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 4px 16px clamp(20px, 4vh, 40px); }
 .m-404__mascot { flex: 0 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.m-404__mascot video { height: min(52vh, 480px); width: auto; max-width: 90vw; object-fit: contain; mix-blend-mode: multiply; pointer-events: none; }
-.m-404__msg { font-size: clamp(18px, 3vw, 24px); font-weight: 500; line-height: 1.35; margin-top: 6px; text-shadow: 0 1px 10px rgba(150,60,0,.25); }
-.m-404__msg b { display: block; font-weight: 400; opacity: .95; }
-.m-404__home { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 14px 30px; border-radius: 999px; background: #f16524; color: #fff; font-weight: 600; font-size: 15px; transition: transform .2s, box-shadow .2s; }
-.m-404__home:hover { transform: scale(1.05); box-shadow: 0 14px 30px -10px rgba(120,40,0,.5); }
+.m-404__mascot video { height: min(44vh, 400px); width: auto; max-width: 90vw; object-fit: contain; mix-blend-mode: multiply; pointer-events: none; }
+.m-404__msg { font-size: clamp(18px, 3vw, 24px); font-weight: 600; line-height: 1.35; margin-top: 6px; max-width: 620px; }
+.m-404__msg b { display: block; font-size: .72em; font-weight: 400; line-height: 1.5; color: var(--dim); margin-top: 10px; }
+.m-404__msg i { display: block; font-style: normal; font-size: .66em; color: var(--dim); opacity: .85; margin-top: 10px; }
+.m-404__home { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 14px 30px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 600; font-size: 15px; transition: transform .2s, box-shadow .2s; }
+.m-404__home:hover { transform: scale(1.05); box-shadow: 0 14px 30px -12px rgba(20,23,28,.45); }
+.m-404__home--ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal-2); }
 
 /* ---- Mobile ---- */
 @media (max-width: 620px) {
-  .m-404__mascot video { height: min(44vh, 380px); }
+  .m-404__mascot video { height: min(36vh, 300px); }
   .m-404__msg { font-size: 17px; }
   .m-404__big span { font-size: clamp(160px, 52vw, 400px); }
 }
 
 /* Puzzle overlay */
-.m-404__gameov { position: fixed; inset: 0; z-index: 60; background: rgba(120,50,0,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
-.m-404__gamebox { background: #fff; color: #16150f; border-radius: 16px; padding: 20px; max-width: 360px; width: 100%; box-shadow: 0 20px 50px -10px rgba(0,0,0,.4); }
+.m-404__gameov { position: fixed; inset: 0; z-index: 60; background: rgba(20,23,28,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.m-404__gamebox { background: #fff; color: var(--ink); border-radius: 16px; padding: 20px; max-width: 360px; width: 100%; box-shadow: 0 20px 50px -10px rgba(0,0,0,.4); }
 .m-404__gamehd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 600; font-size: 14px; }
-.m-404__gamehd button { background: none; border: none; font-size: 18px; cursor: pointer; color: #16150f; line-height: 1; }
+.m-404__gamehd button { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--ink); line-height: 1; }

@@ -38,16 +38,21 @@
 .hack-boot__skip { position: absolute; bottom: 24px; right: 28px; font-size: 16px; color: #6b6b74; letter-spacing: .1em; }
 @keyframes hackGlitch { 0%{transform:translate(0)} 25%{transform:translate(-2px,1px)} 50%{transform:translate(2px,-1px)} 75%{transform:translate(-1px,-1px)} 100%{transform:translate(0)} }
 
-/* ---- Nav ---- */
-.m-hack .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 4px solid var(--ink); flex-wrap: wrap; }
+/* ---- Nav ----
+   logo + BOOT_STATION own their row; navlinks sit on a row of their own once
+   shown — all three never fit on one line inside .wrap's 1160px max-width. */
+.m-hack .nav { display: flex; flex-direction: column; gap: 14px; padding: 20px 0; border-bottom: 4px solid var(--ink); }
+.m-hack .nav__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .m-hack .logo { display: flex; align-items: center; gap: 12px; }
 .m-hack .logo__box { width: 40px; height: 40px; background: var(--peach); border: 4px solid var(--ink); display: flex; align-items: center; justify-content: center; }
-.m-hack .logo__box span { width: 16px; height: 16px; background: var(--bg); border: 2px solid var(--ink); }
+/* Pixel-art build of the real monogram — the glossy 3D original would fight
+   this mode’s brutalist grid, so it is downsampled to the same 16px cell. */
+.m-hack .logo__box img { width: 22px; height: 22px; image-rendering: pixelated; }
 .m-hack .logo__name { font-family: 'Press Start 2P', monospace; font-size: 13px; }
-.m-hack .navlinks { display: none; gap: 22px; }
+.m-hack .navlinks { display: none; gap: 22px; flex-wrap: wrap; }
 .m-hack .navlinks a { font-size: 22px; letter-spacing: .02em; }
 .m-hack .navlinks a:hover { color: var(--ink); background: var(--mint); }
-@media (min-width: 800px) { .m-hack .navlinks { display: flex; } }
+@media (min-width: 800px) { .m-hack .navlinks { display: flex; justify-content: center; } }
 
 /* ---- Brutalist button ---- */
 .hack-btn {
@@ -116,7 +121,8 @@
 /* ---- Footer ---- */
 .m-hack .foot { border-top: 4px solid var(--coral); margin-top: 40px; padding: 26px 0 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .m-hack .foot__soc { display: flex; gap: 16px; }
-.m-hack .foot__soc a { border: 2px solid var(--ink); padding: 4px 10px; background: var(--peach); font-size: 16px; box-shadow: 2px 2px 0 var(--coral); }
+.m-hack .foot__soc a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 2px solid var(--ink); background: var(--peach); box-shadow: 2px 2px 0 var(--coral); transition: transform .12s, box-shadow .12s; }
+.m-hack .foot__soc a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--coral); }
 .m-hack .foot__ver { font-family: 'Press Start 2P', monospace; font-size: 9px; }
 
 /* ---- Easter-egg surveillance flash ---- */
@@ -189,3 +195,33 @@
   .m-hack .disc__row { grid-template-columns: 1fr; }
   .m-hack .disc__status { justify-self: start; }
 }
+
+/* ---------------------------------------------------------------
+   Service record / Clearance
+   Breaker only shows the security half — the engineering
+   certifications live in builder mode, the full list in merged.
+   --------------------------------------------------------------- */
+.m-hack .svc { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 860px) { .m-hack .svc { grid-template-columns: 1fr 1fr; } }
+.m-hack .svc__row { background: var(--peach); border: 3px solid var(--ink); box-shadow: 5px 5px 0 0 var(--coral); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.m-hack .svc__hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.m-hack .svc__role { font-family: 'Press Start 2P', monospace; font-size: 12px; line-height: 1.6; }
+.m-hack .svc__when { font-family: 'Press Start 2P', monospace; font-size: 9px; opacity: .7; white-space: nowrap; }
+.m-hack .svc__co { font-size: 19px; }
+.m-hack .svc__co a { border-bottom: 2px solid var(--ink); }
+.m-hack .svc__co span { opacity: .7; }
+.m-hack .svc__row ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.m-hack .svc__row li { position: relative; padding-left: 20px; font-size: 18px; line-height: 1.32; }
+.m-hack .svc__row li::before { content: "\003E"; position: absolute; left: 0; opacity: .65; }
+
+.m-hack .clr { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 860px) { .m-hack .clr { grid-template-columns: 1fr 1fr; } }
+.m-hack .clr__row { display: flex; align-items: flex-start; gap: 10px; background: var(--bg); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 0 var(--mint); padding: 13px 15px; transition: transform .12s, box-shadow .12s; }
+.m-hack a.clr__row:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 0 var(--mint); }
+.m-hack .clr__tick { font-family: 'Press Start 2P', monospace; font-size: 10px; flex: none; padding-top: 2px; }
+.m-hack .clr__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.m-hack .clr__title { font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.65; }
+.m-hack .clr__meta { font-size: 18px; opacity: .78; line-height: 1.2; }
+.m-hack .clr__id { font-size: 15px; opacity: .55; letter-spacing: .04em; word-break: break-all; }
+.m-hack .clr__go { margin-left: auto; font-size: 18px; flex: none; }

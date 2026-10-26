@@ -58,10 +58,20 @@
 @keyframes devSplashBot{to{transform:translateY(100%)}}
 @keyframes devSplashHide{to{opacity:0;visibility:hidden}}
 
-/* Nav */
-.m-dev .devnav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(18px,4vw,40px); }
-.m-dev .devnav__logo { font-weight: 800; letter-spacing: -.03em; font-size: 20px; mix-blend-mode: difference; color: #fff; }
-.m-dev .burger { width: 54px; height: 54px; border-radius: 50%; border: none; cursor: pointer; background: var(--cream); display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; transition: background .3s; }
+/* Nav — glassmorphism bar so it stays legible regardless of what scrolls behind
+   it (a plain --cream burger used to vanish against the --cream work section). */
+.m-dev .devnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(18px,4vw,40px);
+  background: rgba(244,241,232,.55);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid rgba(17,17,17,.07);
+}
+.m-dev .devnav__logo { display: inline-flex; align-items: center; gap: 9px; }
+.m-dev .devnav__mark { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; }
+.m-dev .devnav__word { font-weight: 800; letter-spacing: -.03em; font-size: 20px; color: var(--ink); }
+.m-dev .burger { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(17,17,17,.08); cursor: pointer; background: rgba(255,255,255,.7); box-shadow: 0 4px 14px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; transition: background .3s; }
 .m-dev .burger:hover, .m-dev .burger.open { background: #0b0b0b; }
 .m-dev .burger .bar { width: 24px; height: 2px; background: #111; transition: all .3s; }
 .m-dev .burger:hover .bar, .m-dev .burger.open .bar { background: #fff; }
@@ -96,6 +106,32 @@
 .m-dev .devhero__reveal { z-index: 7; pointer-events: none;
   -webkit-mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%);
   mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%); }
+/* Live code-glitch field: the reveal image only carries glyphs around the figure,
+   so this layer spreads them over the whole hero under the same spotlight mask. */
+.m-dev .devhero__code { position: absolute; top: 8vh; bottom: 0; left: 0; right: 0; z-index: 7; pointer-events: none;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500;
+  -webkit-mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%);
+  mask-image: radial-gradient(circle 220px at var(--mx,-999px) var(--my,-999px), #000 0, #000 42%, transparent 74%); }
+@media (min-width:768px){ .m-dev .devhero__code { top: 0; } }
+/* Nudge: the spotlight gives nothing away until the cursor is on the hero, so
+   say so — then get out of the way permanently on first move. */
+.m-dev .devhero__hint { position: absolute; left: clamp(18px, 4vw, 40px); bottom: 26px; z-index: 9;
+  display: flex; align-items: center; gap: 10px; pointer-events: none;
+  font-size: 13px; letter-spacing: .04em; color: #6f6a66; opacity: 1;
+  animation: devHintPulse 2.6s ease-in-out infinite; transition: opacity .5s ease; }
+.m-dev .devhero__hint.is-gone { opacity: 0; animation: none; }
+.m-dev .devhero__hintring { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--accent); flex: none;
+  animation: devHintRing 2.6s ease-in-out infinite; }
+@keyframes devHintPulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+@keyframes devHintRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.45); } }
+@media (hover: none) { .m-dev .devhero__hint { display: none; } }
+.m-dev .devhero__code span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  color: #8ef2c8; text-shadow: 0 0 10px rgba(110,231,183,.75), 0 0 22px rgba(110,231,183,.35);
+  opacity: var(--o); animation: devGlyph 3.4s ease-in-out infinite; }
+@keyframes devGlyph {
+  0%, 100% { opacity: var(--o); transform: translate(-50%, -50%); }
+  50% { opacity: calc(var(--o) * .3); transform: translate(-50%, calc(-50% - 7px)); }
+}
 .m-dev .devhero__content { position: relative; z-index: 8; max-width: 1500px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px clamp(18px,4vw,40px) clamp(150px, 24vh, 260px); pointer-events: none; }
 .m-dev .devhero__headline { font-size: clamp(22px, 4vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: #111; max-width: 480px; pointer-events: auto; }
 .m-dev .word { display: inline-block; margin-right: .3em; opacity: 0; }
@@ -126,8 +162,34 @@
 .dev-card__tag { font-size: 12px; color: #666; border: 1px solid #e0dccd; border-radius: 6px; padding: 3px 8px; }
 .m-dev .devfoot { background: var(--cream); text-align: center; padding: 0 0 40px; color: var(--dim); font-size: 13px; }
 
+/* Featured work — bigger cards, accent border, sits above the full catalogue */
+.m-dev .devgrid--featured { grid-template-columns: 1fr; }
+@media (min-width:700px){ .m-dev .devgrid--featured { grid-template-columns: 1fr 1fr 1fr; } }
+.dev-card--featured { border: 1.5px solid var(--accent); background: #fff; position: relative; }
+.dev-card--featured::before {
+  content: "★ FEATURED"; position: absolute; top: -11px; left: 20px; background: var(--accent); color: #04222e;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px;
+}
+
+/* Category filter dropdown, next to the "Selected builds" heading */
+.m-dev .devwork__select {
+  appearance: none; -webkit-appearance: none; font-family: inherit; font-size: 13px; font-weight: 600;
+  color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border: 1px solid #ddd7c9; border-radius: 999px; padding: 9px 34px 9px 16px; cursor: pointer;
+}
+.m-dev .devwork__select:hover, .m-dev .devwork__select:focus { border-color: var(--accent); outline: none; }
+
+/* Show more/less toggle for the full catalogue */
+.m-dev .devwork__more {
+  display: block; margin: 26px auto 0; font-family: inherit; font-size: 13px; font-weight: 700;
+  letter-spacing: .04em; color: var(--ink); background: transparent; border: 1px solid #ddd7c9;
+  border-radius: 999px; padding: 11px 26px; cursor: pointer; transition: border-color .2s, color .2s;
+}
+.m-dev .devwork__more:hover { border-color: var(--accent); color: #0088c9; }
+
 @media (prefers-reduced-motion: reduce) {
   .dev-splash, .dev-boot { display: none !important; }
+  .m-dev .devhero__code span, .m-dev .devhero__hint, .m-dev .devhero__hintring { animation: none !important; }
   .dev-splash__box, .m-dev .devhero__big h2, .m-dev .devhero__photo, .m-dev .word, .m-dev .devhero__cta { animation: none !important; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 }
 
@@ -138,3 +200,45 @@
   .m-dev .devhero__content { padding-bottom: clamp(120px, 20vh, 180px); }
   .m-dev .menu nav a { font-size: 30px; }
 }
+
+/* ---------------------------------------------------------------
+   Track record / Foundations
+   Builder shows the engineering half of the record — the security
+   certifications live in breaker mode, the full list in merged.
+   --------------------------------------------------------------- */
+.m-dev .devexp { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .m-dev .devexp { grid-template-columns: 1fr 1fr; } }
+.dev-exp { background: #fff; border: 1px solid #e6e0d2; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 9px; }
+.dev-exp__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dev-exp__role { font-size: 1.22rem; font-weight: 700; letter-spacing: -.02em; }
+.dev-exp__when { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.dev-exp__co { font-size: .95rem; display: flex; gap: 7px; flex-wrap: wrap; color: #333; }
+.dev-exp__co a { border-bottom: 1px solid #bbb; }
+.dev-exp__co a:hover { border-color: #111; }
+.dev-exp__co span { color: var(--dim); }
+.dev-exp ul { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+.dev-exp li { position: relative; padding-left: 16px; font-size: .92rem; line-height: 1.5; color: #555; }
+.dev-exp li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 1px; background: #bdb8ab; }
+
+.m-dev .devfound { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+@media (min-width: 900px) { .m-dev .devfound { grid-template-columns: 1.05fr 1fr; } }
+.dev-edu { background: #fff; border: 1px solid #e6e0d2; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+.dev-edu h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.dev-edu__inst { font-size: .95rem; color: #333; }
+.dev-edu__facts { font-size: .9rem; color: var(--dim); }
+.dev-edu__facts b { color: #111; }
+.dev-edu__ach { margin-top: 12px; padding-top: 16px; border-top: 1px solid #efe9db; display: flex; flex-direction: column; gap: 12px; }
+.dev-edu__ach > div { border-left: 2px solid var(--accent); padding-left: 12px; }
+.dev-edu__ach strong { display: block; font-size: .98rem; font-weight: 700; }
+.dev-edu__ach span { display: block; margin-top: 3px; font-size: .88rem; line-height: 1.5; color: #555; }
+
+.dev-certs { background: #fff; border: 1px solid #e6e0d2; border-radius: 18px; padding: 26px; }
+/* Capped + scrollable so 14 certifications don't tower over the education
+   card next to it — the pair should read as a matched set, not lopsided. */
+.dev-certs ul { list-style: none; margin-top: 12px; max-height: 420px; overflow-y: auto; scrollbar-width: thin; padding-right: 6px; }
+.dev-certs li { padding: 11px 0; border-bottom: 1px solid #f0ebdd; }
+.dev-certs li:last-child { border-bottom: none; }
+.dev-certs li a, .dev-certs li > span { display: block; font-size: .96rem; font-weight: 600; color: #111; }
+.dev-certs li a i { font-style: normal; color: var(--dim); font-size: .85em; }
+.dev-certs li a:hover { color: #0088c9; }
+.dev-certs li em { display: block; margin-top: 2px; font-style: normal; font-size: .82rem; color: var(--dim); }
